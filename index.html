@@ -1,0 +1,94 @@
+<!-- ... existing code ... -->
+        <!-- Brand Logo (./GG11.PNG at root) + Name -->
+        <a href="#home" class="flex items-center gap-3 shrink-0 group">
+          <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-navy to-slateDark flex items-center justify-center overflow-hidden shadow-md border border-aqua/30 p-1">
+            <img
+              id="headerLogoImg"
+              src="./GG11.PNG"
+              alt="AQUASHIELD RO Logo"
+              class="w-full h-full object-contain"
+              onerror="handleLogoFallback(this, 'headerLogoFallback')"
+            />
+            <svg id="headerLogoFallback" class="hidden w-7 h-7 text-turquoise" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<!-- ... existing code ... -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-slateDark border border-aqua/30 flex items-center justify-center p-1 overflow-hidden">
+          <img
+            src="./GG11.PNG"
+            alt="AQUASHIELD RO"
+            class="w-full h-full object-contain"
+            onerror="handleLogoFallback(this, 'footerLogoFallback')"
+          />
+          <svg id="footerLogoFallback" class="hidden w-5 h-5 text-turquoise" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<!-- ... existing code ... -->
+    // ---- Logo Fallback Chain: ./GG11.PNG -> ./GG11.JPG -> ./GG11.JPEG -> ./GG11.WEBP -> Inline SVG ----
+    function handleLogoFallback(img, fallbackSvgId) {
+      try {
+        const chain = ['./GG11.JPG', './GG11.JPEG', './GG11.WEBP'];
+        const step = parseInt(img.dataset.logoTry || '0', 10);
+        if (step < chain.length) {
+          img.dataset.logoTry = String(step + 1);
+          img.src = chain[step];
+        } else {
+          img.onerror = null;
+          img.classList.add('hidden');
+          const svg = document.getElementById(fallbackSvgId);
+          if (svg) svg.classList.remove('hidden');
+    // ---- Product Image Fallback Chain: images/ + UPPERCASE .JPG -> .JPEG -> .PNG -> .WEBP -> Branded SVG ----
+    function handleProductImgFallback(img, label) {
+      try {
+        const current = img.getAttribute('src') || '';
+        if (current.startsWith('data:image/svg+xml')) {
+          img.onerror = null;
+          return;
+        }
+        const match = current.match(/^(.*\/)([^/.]+)\.(JPG|JPEG|PNG|WEBP|jpg|jpeg|png|webp)$/);
+        const dir = 'images/';
+        const upperName = match ? match[2].toUpperCase() : '';
+        const candidates = match
+          ? ['.JPG', '.JPEG', '.PNG', '.WEBP']
+              .map(ext => `${dir}${upperName}${ext}`)
+              .filter(candidate => candidate !== current)
+          : [];
+
+        const step = parseInt(img.dataset.try || '0', 10);
+        if (step < candidates.length) {
+          img.dataset.try = String(step + 1);
+          img.src = candidates[step];
+        } else {
+          img.onerror = null;
+          img.src = getSvgPlaceholder(label);
+        }
+      } catch (e) {
+        if (img) {
+          img.onerror = null;
+          img.src = getSvgPlaceholder(label);
+        }
+      }
+    }
+
+    // Helpers to generate lowercase images/ folder + UPPERCASE filenames/extensions
+    function buildHyphenImgArray(prefix, count, ext = 'JPG') {
+      const arr = [];
+      const upperPrefix = String(prefix || '').toUpperCase();
+      const upperExt = String(ext || 'JPG').toUpperCase();
+      for (let i = 1; i <= count; i++) arr.push(`images/${upperPrefix}-${i}.${upperExt}`);
+      return arr;
+    }
+
+    function buildDirectImgArray(prefix, count, ext = 'JPG') {
+      const arr = [];
+      const upperPrefix = String(prefix || '').toUpperCase();
+      const upperExt = String(ext || 'JPG').toUpperCase();
+      for (let i = 1; i <= count; i++) arr.push(`images/${upperPrefix}${i}.${upperExt}`);
+      return arr;
+    }
+
+    function buildDirectImgArray(prefix, count, ext = 'JPG') {
+      const arr = [];
+      const upperPrefix = String(prefix || '').toUpperCase();
+      const upperExt = String(ext || 'JPG').toUpperCase();
+      for (let i = 1; i <= count; i++) arr.push(`IMAGES/${upperPrefix}${i}.${upperExt}`);
+      return arr;
+    }
+// ... existing code ... -->
