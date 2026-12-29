@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQUASHIELD RO | أنظمة تنقية المياه منذ 2003</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo (Arabic) & Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B192C',
+            slateDark: '#10243E',
+            royal: '#1D4ED8',
+            aqua: '#0EA5E9',
+            turquoise: '#14B8A6',
+          },
+          fontFamily: {
+            ar: ['Cairo', 'sans-serif'],
+            en: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Cairo', 'Inter', sans-serif; }
+    html[lang="en"] body { font-family: 'Inter', 'Cairo', sans-serif; }
+    /* Smooth scrollbar for horizontal comparison table on mobile */
+    .custom-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #0ea5e9; }
+    /* Subtle glass effect */
+    .glass-nav { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); }
+    /* Accordion transition */
+    .faq-content { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .faq-item.active .faq-content { max-height: 300px; }
+    .faq-item.active .faq-icon { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+  <!-- ===================== HEADER / NAVIGATION ===================== -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-50 border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3 gap-3">
+        <!-- Brand Logo + Name -->
+        <a href="#home" class="flex items-center gap-3 shrink-0 group">
+          <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-navy to-slateDark flex items-center justify-center overflow-hidden shadow-md border border-aqua/30 p-1">
+            <!-- Company Logo gg11.png with smart fallback chain -->
+            <img
+              id="headerLogoImg"
+              src="gg11.png"
+              alt="AQUASHIELD RO Logo"
+              class="w-full h-full object-contain"
+              onerror="handleLogoFallback(this, 'headerLogoFallback')"
+            />
+            <!-- Inline SVG Emblem Fallback if gg11.png is not uploaded yet -->
+            <svg id="headerLogoFallback" class="hidden w-7 h-7 text-turquoise" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.25S5.25 9.35 5.25 14.25a6.75 6.75 0 0 0 13.5 0C18.75 9.35 12 2.25 12 2.25Zm0 16.5a4.5 4.5 0 0 1-4.5-4.5c0-2.46 2.57-6.15 4.5-8.52 1.93 2.37 4.5 6.06 4.5 8.52a4.5 4.5 0 0 1-4.5 4.5Z"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight text-navy group-hover:text-royal transition-colors">AQUASHIELD RO</span>
+            <span class="block text-[11px] font-semibold text-aqua tracking-wide" data-i18n="brandSub">منذ 2003 • حلول تنقية المياه</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+          <a href="#home" class="hover:text-royal transition-colors" data-i18n="navHome">الرئيسية</a>
+          <a href="#catalog" class="hover:text-royal transition-colors" data-i18n="navCatalog">الكتالوج</a>
+          <a href="#compare" class="hover:text-royal transition-colors" data-i18n="navCompare">المقارنة</a>
+          <a href="#about" class="hover:text-royal transition-colors" data-i18n="navAbout">من نحن</a>
+          <a href="#calculator" class="hover:text-royal transition-colors" data-i18n="navCalc">حاسبة التوفير</a>
+          <a href="#faq" class="hover:text-royal transition-colors" data-i18n="navFaq">الأسئلة الشائعة</a>
+          <a href="#contact" class="hover:text-royal transition-colors" data-i18n="navContact">تواصل معنا</a>
+        </nav>
+
+        <!-- Actions: Language Switcher + Mobile Menu Button -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="langToggleBtn"
+            type="button"
+            onclick="toggleLanguage()"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:border-aqua hover:text-royal text-xs sm:text-sm font-bold text-navy shadow-sm transition-all flex items-center gap-1.5"
+            aria-label="Switch Language"
+          >
+            <svg class="w-4 h-4 text-aqua" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/>
+            </svg>
+            <span id="langBtnText">EN</span>
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2.5 rounded-xl border border-slate-200 bg-white text-navy hover:bg-slate-100 transition"
+            aria-label="Toggle Menu"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 border-t border-slate-100 mt-2 pt-3">
+        <div class="grid grid-cols-2 gap-2 text-sm font-semibold text-slate-700">
+          <a href="#home" onclick="closeMobileMenu()" class="p-2.5 rounded-lg hover:bg-slate-100" data-i18n="navHome">الرئيسية</a>
+          <a href="#catalog" onclick="closeMobileMenu()" class="p-2.5 rounded-lg hover:bg-slate-100" data-i18n="navCatalog">الكتالوج</a>
+          <a href="#compare" onclick="closeMobileMenu()" class="p-2.5 rounded-lg hover:bg-slate-100" data-i18n="navCompare">المقارنة</a>
+          <a href="#about" onclick="closeMobileMenu()" class="p-2.5 rounded-lg hover:bg-slate-100" data-i18n="navAbout">من نحن</a>
+          <a href="#calculator" onclick="closeMobileMenu()" class="p-2.5 rounded-lg hover:bg-slate-100" data-i18n="navCalc">حاسبة التوفير</a>
+          <a href="#faq" onclick="closeMobileMenu()" class="p-2.5 rounded-lg hover:bg-slate-100" data-i18n="navFaq">الأسئلة الشائعة</a>
+          <a href="#contact" onclick="closeMobileMenu()" class="p-2.5 rounded-lg hover:bg-slate-100 col-span-2 bg-royal/10 text-royal text-center" data-i18n="navContact">تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section id="home" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 bg-gradient-to-br from-navy via-slateDark to-[#0F2C4C] text-white overflow-hidden">
+    <!-- Subtle decorative water glow -->
+    <div class="absolute -top-24 -end-24 w-96 h-96 rounded-full bg-aqua/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -start-24 w-96 h-96 rounded-full bg-turquoise/15 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 text-center lg:text-start">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-aqua/30 text-aqua text-xs sm:text-sm font-bold mb-6">
+            <span class="w-2 h-2 rounded-full bg-turquoise animate-pulse"></span>
+            <span data-i18n="heroBadge">خبرة موثوقة في تنقية المياه منذ عام 2003</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-5">
+            <span data-i18n="heroTitle1">مياه نقية وآمنة</span>
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-aqua to-turquoise mt-1" data-i18n="heroTitle2">بمعايير AQUASHIELD RO</span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed" data-i18n="heroDesc">
+            نقدم حلول التناضح العكسي (RO) المتكاملة للمنازل والشركات: أنظمة من مرحلتين حتى 10 مراحل، أغشية ممبرين عالية الكفاءة، فلاتر، خزانات، وحنفيات بمواصفات عالمية.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+            <a href="#catalog" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-royal to-aqua hover:from-aqua hover:to-turquoise text-white font-bold shadow-lg shadow-aqua/25 transition-all text-sm sm:text-base" data-i18n="heroCtaCatalog">
+              تصفح الكتالوج الكامل
+            </a>
+            <a href="#compare" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold transition-all text-sm sm:text-base" data-i18n="heroCtaCompare">
+              قارن بين الأجهزة
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Highlights Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-navy/60 border border-white/10 text-center">
+                <span class="block text-2xl sm:text-3xl font-extrabold text-aqua">2003</span>
+                <span class="text-xs text-slate-300 font-semibold mt-1 block" data-i18n="statSince">سنة التأسيس</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-navy/60 border border-white/10 text-center">
+                <span class="block text-2xl sm:text-3xl font-extrabold text-turquoise">2–10</span>
+                <span class="text-xs text-slate-300 font-semibold mt-1 block" data-i18n="statStages">مراحل التنقية</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-navy/60 border border-white/10 text-center">
+                <span class="block text-2xl sm:text-3xl font-extrabold text-white">50–400</span>
+                <span class="text-xs text-slate-300 font-semibold mt-1 block" data-i18n="statGpd">قدرة الممبرين (GPD)</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-navy/60 border border-white/10 text-center">
+                <span class="block text-2xl sm:text-3xl font-extrabold text-aqua">6</span>
+                <span class="text-xs text-slate-300 font-semibold mt-1 block" data-i18n="statCats">أقسام رئيسية</span>
+              </div>
+            </div>
+            <div class="mt-5 p-4 rounded-2xl bg-gradient-to-r from-royal/30 to-turquoise/20 border border-aqua/30 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs text-aqua font-bold uppercase tracking-wider" data-i18n="featuredLabel">الموديل الأكثر طلباً</p>
+                <p class="text-base sm:text-lg font-extrabold text-white">AS-RO7-100</p>
+                <p class="text-xs text-slate-300" data-i18n="featuredSub">نظام تناضح عكسي 7 مراحل مع معادن</p>
+              </div>
+              <button onclick="openProductModal('sys-7')" class="px-4 py-2 rounded-xl bg-white text-navy font-bold text-xs hover:bg-aqua hover:text-white transition shrink-0" data-i18n="viewDetails">
+                التفاصيل
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TWO-LEVEL INTERACTIVE CATALOG ===================== -->
+  <section id="catalog" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-aqua/10 text-royal font-bold text-xs mb-3" data-i18n="catBadge">كتالوج المنتجات</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mb-3" data-i18n="catTitle">استكشف أقسام AQUASHIELD RO</h2>
+        <p class="text-slate-600 text-sm sm:text-base" data-i18n="catDesc">اختر أحد الأقسام الستة الرئيسية لعرض جميع الموديلات، والمواصفات التفصيلية، ومعرض الصور الخاص بكل منتج.</p>
+      </div>
+
+      <!-- Level 1: 6 Main Categories -->
+      <div id="categoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+
+      <!-- Level 2: Products Panel (Displayed when a category is selected) -->
+      <div id="productsPanel" class="hidden mt-12 pt-10 border-t border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs font-bold text-aqua uppercase" data-i18n="selectedCategoryLabel">القسم المختار</p>
+            <h3 id="selectedCategoryTitle" class="text-xl sm:text-3xl font-extrabold text-navy"></h3>
+          </div>
+          <button
+            type="button"
+            onclick="clearSelectedCategory()"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy font-bold text-sm transition flex items-center gap-2"
+          >
+            <span data-i18n="backToCats">العودة إلى الأقسام</span>
+          </button>
+        </div>
+
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HOMEPAGE SYSTEM COMPARISON TABLE ===================== -->
+  <section id="compare" class="py-16 sm:py-24 bg-slate-50 border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-royal/10 text-royal font-bold text-xs mb-3" data-i18n="cmpBadge">مقارنة سريعة</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mb-3" data-i18n="cmpTitle">مقارنة بين أهم أجهزة AQUASHIELD RO</h2>
+        <p class="text-slate-600 text-sm sm:text-base" data-i18n="cmpDesc">قارن بسهولة بين الأنظمة الأكثر طلباً من حيث المراحل، الإنتاجية اليومية، المعادن، والخزانات المتوافقة لاختيار الأنسب لك.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full min-w-[920px] text-sm border-collapse">
+            <thead>
+              <tr class="bg-navy text-white">
+                <th class="p-4 sm:p-5 text-start font-bold w-44" data-i18n="cmpColFeature">المعيار / الميزة</th>
+                <th class="p-4 sm:p-5 text-center font-bold">5 Stages<br><span class="text-xs font-normal text-aqua">AS-RO5-75</span></th>
+                <th class="p-4 sm:p-5 text-center font-bold">6 Stages<br><span class="text-xs font-normal text-aqua">AS-RO6-100</span></th>
+                <th class="p-4 sm:p-5 text-center font-bold bg-royal/90 relative">
+                  <span class="block text-[10px] uppercase tracking-wider bg-turquoise text-navy font-extrabold px-2 py-0.5 rounded-full w-fit mx-auto mb-1" data-i18n="mostPopular">الأكثر طلباً</span>
+                  7 Stages<br><span class="text-xs font-semibold text-white">AS-RO7-100</span>
+                </th>
+                <th class="p-4 sm:p-5 text-center font-bold">8 Stages<br><span class="text-xs font-normal text-aqua">AS-RO8-100</span></th>
+                <th class="p-4 sm:p-5 text-center font-bold">9 Stages<br><span class="text-xs font-normal text-aqua">AS-RO9-100</span></th>
+                <th class="p-4 sm:p-5 text-center font-bold">10 Stages<br><span class="text-xs font-normal text-aqua">AS-RO10-100</span></th>
+              </tr>
+            </thead>
+            <tbody id="comparisonTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT US SECTION ===================== -->
+  <section id="about" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-turquoise/15 text-teal-700 font-bold text-xs mb-3" data-i18n="aboutBadge">من نحن</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mb-5 leading-snug" data-i18n="aboutTitle">AQUASHIELD RO — ريادة وخبرة في تنقية المياه منذ عام 2003</h2>
+          <p class="text-slate-600 leading-relaxed mb-4 text-sm sm:text-base" data-i18n="aboutP1">
+            منذ تأسيسنا عام 2003، كرسنا خبرتنا في AQUASHIELD RO لتطوير وتوفير أنظمة تنقية المياه بتقنية التناضح العكسي (RO) وملحقاتها الأصلية للمنازل والشركات والمشاريع المختلفة.
+          </p>
+          <p class="text-slate-600 leading-relaxed mb-6 text-sm sm:text-base" data-i18n="aboutP2">
+            نركز على اختيار خامات غذائية آمنة، وأغشية ممبرين عالية الكفاءة، وتصاميم سهلة الاستخدام تضمن لك مياهاً نقية بطعم متوازن وثقة تدوم لسنوات طويلة.
+          </p>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-royal font-extrabold text-xl mb-1">+20</div>
+              <div class="text-xs font-bold text-navy" data-i18n="aboutStat1">عاماً من الخبرة</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-aqua font-extrabold text-xl mb-1">RO</div>
+              <div class="text-xs font-bold text-navy" data-i18n="aboutStat2">معايير جودة عالمية</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="text-turquoise font-extrabold text-xl mb-1">100%</div>
+              <div class="text-xs font-bold text-navy" data-i18n="aboutStat3">قطع ومواد غذائية آمنة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="bg-gradient-to-br from-navy to-slateDark rounded-3xl p-7 sm:p-10 text-white shadow-xl">
+            <h3 class="text-xl sm:text-2xl font-extrabold mb-6 text-aqua" data-i18n="whyTitle">لماذا يختارنا العملاء؟</h3>
+            <ul class="space-y-4 text-sm sm:text-base text-slate-200">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-turquoise/20 text-turquoise flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+                <span data-i18n="why1">تشكيلة متكاملة تغطي الأنظمة المنزلية والتجارية من مرحلتين حتى 10 مراحل.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-turquoise/20 text-turquoise flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+                <span data-i18n="why2">توفر دائم لجميع الملحقات: الأغشية، الفلاتر، المحابس، الخزانات، والحنفيات.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-turquoise/20 text-turquoise flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+                <span data-i18n="why3">كفاءة عالية في إزالة الأملاح والشوائب مع خيارات إضافة المعادن والقلوية وUV.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-turquoise/20 text-turquoise flex items-center justify-center shrink-0 mt-0.5 font-bold">✓</span>
+                <span data-i18n="why4">تصاميم عملية متينة ومضادة للتسريب تناسب مختلف المساحات والضغوط.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== USD SAVINGS CALCULATOR ===================== -->
+  <section id="calculator" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-aqua/10 text-royal font-bold text-xs mb-3" data-i18n="calcBadge">حاسبة التوفير (USD)</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mb-3" data-i18n="calcTitle">كم توفر سنوياً بالدولار؟</h2>
+        <p class="text-slate-600 text-sm sm:text-base" data-i18n="calcDesc">احسب الفرق بين تكلفة شراء عبوات المياه الجاهزة واستخدام نظام AQUASHIELD RO في منزلك أو مكتبك.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-6">
+            <div>
+              <label class="flex justify-between text-sm font-bold text-navy mb-2">
+                <span data-i18n="calcBottles">عدد عبوات المياه أسبوعياً</span>
+                <span id="bottlesVal" class="text-royal">15</span>
+              </label>
+              <input id="bottlesRange" type="range" min="1" max="60" value="15" oninput="calculateSavings()" class="w-full accent-aqua cursor-pointer" />
+            </div>
+
+            <div>
+              <label class="flex justify-between text-sm font-bold text-navy mb-2">
+                <span data-i18n="calcPrice">سعر العبوة الواحدة ($)</span>
+                <span id="priceVal" class="text-royal">$1.50</span>
+              </label>
+              <input id="priceRange" type="range" min="0.5" max="10" step="0.25" value="1.5" oninput="calculateSavings()" class="w-full accent-aqua cursor-pointer" />
+            </div>
+
+            <div>
+              <label class="flex justify-between text-sm font-bold text-navy mb-2">
+                <span data-i18n="calcSystem">متوسط تكلفة تشغيل النظام شهرياً ($)</span>
+                <span id="sysVal" class="text-turquoise">$8.00</span>
+              </label>
+              <input id="sysRange" type="range" min="3" max="30" step="1" value="8" oninput="calculateSavings()" class="w-full accent-turquoise cursor-pointer" />
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-br from-navy to-slateDark rounded-2xl p-6 sm:p-8 text-white space-y-4">
+            <div class="flex justify-between items-center border-b border-white/10 pb-3">
+              <span class="text-sm text-slate-300" data-i18n="calcMonthlyBottled">تكلفة المياه المعبأة شهرياً</span>
+              <span id="outMonthlyBottled" class="text-lg font-bold text-white">$97.50</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-white/10 pb-3">
+              <span class="text-sm text-slate-300" data-i18n="calcMonthlyRo">متوسط تكلفة نظام RO شهرياً</span>
+              <span id="outMonthlyRo" class="text-lg font-bold text-aqua">$8.00</span>
+            </div>
+            <div class="pt-2 text-center">
+              <span class="block text-xs font-bold uppercase tracking-wider text-turquoise mb-1" data-i18n="calcAnnualSave">صافي التوفير السنوي المتوقع</span>
+              <span id="outAnnualSave" class="block text-4xl sm:text-5xl font-extrabold text-white">$1,074</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ SECTION ===================== -->
+  <section id="faq" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-royal/10 text-royal font-bold text-xs mb-3" data-i18n="faqBadge">الأسئلة الشائعة</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy" data-i18n="faqTitle">إجابات سريعة لأكثر الأسئلة تكراراً</h2>
+      </div>
+      <div id="faqList" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT / INQUIRY SECTION ===================== -->
+  <section id="contact" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/80">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-aqua/10 text-royal font-bold text-xs mb-3" data-i18n="contactBadge">استفسار سريع</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy mb-3" data-i18n="contactTitle">تواصل مع فريق AQUASHIELD RO</h2>
+        <p class="text-slate-600 text-sm sm:text-base" data-i18n="contactDesc">أرسل استفسارك حول الأجهزة أو المواصفات، وهذا النموذج جاهز للربط لاحقاً بخدمة البريد الإلكتروني (Formspree أو Web3Forms).</p>
+      </div>
+
+      <form id="inquiryForm" onsubmit="handleInquirySubmit(event)" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-bold text-navy mb-1.5" data-i18n="lblName">الاسم الكامل</label>
+            <input type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-aqua focus:ring-2 focus:ring-aqua/20 outline-none text-sm" data-placeholder-ar="مثال: أحمد محمد" data-placeholder-en="e.g. John Smith" placeholder="مثال: أحمد محمد" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-navy mb-1.5" data-i18n="lblEmail">البريد الإلكتروني</label>
+            <input type="email" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-aqua focus:ring-2 focus:ring-aqua/20 outline-none text-sm" placeholder="name@example.com" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-navy mb-1.5" data-i18n="lblProduct">المنتج أو القسم المطلوب</label>
+          <input type="text" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-aqua focus:ring-2 focus:ring-aqua/20 outline-none text-sm" data-placeholder-ar="مثال: AS-RO7-100" data-placeholder-en="e.g. AS-RO7-100" placeholder="مثال: AS-RO7-100" />
+        </div>
+        <div>
+          <label class="block text-sm font-bold text-navy mb-1.5" data-i18n="lblMessage">الرسالة</label>
+          <textarea rows="4" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-aqua focus:ring-2 focus:ring-aqua/20 outline-none text-sm resize-none" data-placeholder-ar="اكتب استفسارك هنا..." data-placeholder-en="Write your message here..." placeholder="اكتب استفسارك هنا..."></textarea>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-navy to-royal hover:from-royal hover:to-aqua text-white font-bold shadow-md transition-all text-sm sm:text-base" data-i18n="btnSend">
+          إرسال الاستفسار
+        </button>
+        <div id="formFeedback" class="hidden p-4 rounded-xl bg-turquoise/10 border border-turquoise/30 text-teal-800 text-sm font-semibold text-center"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-navy text-slate-300 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-slateDark border border-aqua/30 flex items-center justify-center p-1 overflow-hidden">
+          <img
+            src="gg11.png"
+            alt="AQUASHIELD RO"
+            class="w-full h-full object-contain"
+            onerror="handleLogoFallback(this, 'footerLogoFallback')"
+          />
+          <svg id="footerLogoFallback" class="hidden w-5 h-5 text-turquoise" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.25S5.25 9.35 5.25 14.25a6.75 6.75 0 0 0 13.5 0C18.75 9.35 12 2.25 12 2.25Z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-white tracking-tight">AQUASHIELD RO</span>
+          <span class="block text-xs text-slate-400" data-i18n="footerTag">خبرة في أنظمة تنقية المياه منذ 2003</span>
+        </div>
+      </div>
+      <p class="text-xs text-slate-400 text-center" data-i18n="footerCopy">© 2026 AQUASHIELD RO. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <!-- ===================== PRODUCT DETAILS MODAL ===================== -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-navy/80 backdrop-blur-sm" onclick="if(event.target === this) closeProductModal()">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto custom-scroll relative">
+      <button onclick="closeProductModal()" class="absolute top-4 end-4 z-10 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-navy flex items-center justify-center font-bold transition" aria-label="Close">✕</button>
+
+      <div class="grid md:grid-cols-2">
+        <!-- Multi-Image Gallery Side -->
+        <div class="bg-slate-100 p-5 sm:p-6 flex flex-col justify-between">
+          <div class="relative aspect-square rounded-2xl overflow-hidden bg-white border border-slate-200 flex items-center justify-center">
+            <img id="modalMainImg" src="" alt="Product Image" class="w-full h-full object-contain p-3 transition-opacity duration-200" />
+            <button id="prevImgBtn" onclick="changeModalImage(-1)" class="hidden absolute start-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-navy/80 text-white hover:bg-royal flex items-center justify-center shadow-md">‹</button>
+            <button id="nextImgBtn" onclick="changeModalImage(1)" class="hidden absolute end-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-navy/80 text-white hover:bg-royal flex items-center justify-center shadow-md">›</button>
+          </div>
+          <!-- Thumbnails -->
+          <div id="modalThumbs" class="flex gap-2 overflow-x-auto custom-scroll mt-3 pb-1"></div>
+        </div>
+
+        <!-- Content Side -->
+        <div class="p-6 sm:p-8 flex flex-col justify-center">
+          <span id="modalModel" class="inline-block w-fit px-3 py-1 rounded-full bg-royal/10 text-royal font-extrabold text-xs mb-3"></span>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-navy mb-3"></h3>
+          <p id="modalDesc" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2" data-i18n="specsHeading">المواصفات والمزايا الرئيسية</h4>
+          <ul id="modalSpecs" class="space-y-2 text-sm text-slate-700 mb-6"></ul>
+          <a href="#contact" onclick="closeProductModal()" class="w-full py-3 rounded-xl bg-gradient-to-r from-royal to-aqua text-white font-bold text-center text-sm hover:opacity-95 transition" data-i18n="modalCta">
+            اطلب معلومات إضافية
+          </a>
+        </div>
+      </div>
+    </div>
+
+  <script>
+    function handleLogoFallback(img, fallbackId) {
+      img.style.display = 'none';
+      const fallback = document.getElementById(fallbackId);
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    // ---- Product image fallback chain (.jpeg -> .jpg -> .JPEG -> .png -> branded placeholder) ----
+    function getPlaceholder(label) {
+      const safe = encodeURIComponent(label || 'AQUASHIELD RO');
+      return `https://placehold.co/600x600/0B192C/38BDF8?text=${safe}`;
+    }
+
+    function handleProductImgFallback(img, label) {
+      const baseSrc = img.dataset.base || img.src.replace(/\.(jpeg|jpg|JPEG|png|PNG)$/, '');
+      if (!img.dataset.base) img.dataset.base = baseSrc;
+      const exts = ['.jpg', '.JPEG', '.png'];
+      const step = parseInt(img.dataset.try || '0', 10);
+      if (step < exts.length && !baseSrc.startsWith('https://placehold.co')) {
+        img.dataset.try = String(step + 1);
+        img.src = baseSrc + exts[step];
+      } else {
+        img.onerror = null;
+        img.src = getPlaceholder(label);
+      }
+    }
+
+    // Helper to build image array for local files
+    function buildImgArray(prefix, count, ext = 'jpeg') {
+      const arr = [];
+      for (let i = 1; i <= count; i++) arr.push(`images/${prefix}-${i}.${ext}`);
+      return arr;
+    }
+
+    function buildDirectImgArray(prefix, count, ext = 'jpeg') {
+      const arr = [];
+      for (let i = 1; i <= count; i++) arr.push(`images/${prefix}${i}.${ext}`);
+      return arr;
+    }
+
+    // ---- UI Translations ----
+    const i18n = {
+      ar: {
+        brandSub: 'منذ 2003 • حلول تنقية المياه',
+        navHome: 'الرئيسية', navCatalog: 'الكتالوج', navCompare: 'المقارنة',
+        navAbout: 'من نحن', navCalc: 'حاسبة التوفير', navFaq: 'الأسئلة الشائعة', navContact: 'تواصل معنا',
+        heroBadge: 'خبرة موثوقة في تنقية المياه منذ عام 2003',
+        heroTitle1: 'مياه نقية وآمنة',
+        heroTitle2: 'بمعايير AQUASHIELD RO',
+        heroDesc: 'نقدم حلول التناضح العكسي (RO) المتكاملة للمنازل والشركات: أنظمة من مرحلتين حتى 10 مراحل، أغشية ممبرين عالية الكفاءة، فلاتر، خزانات، وحنفيات بمواصفات عالمية.',
+        heroCtaCatalog: 'تصفح الكتالوج الكامل', heroCtaCompare: 'قارن بين الأجهزة',
+        statSince: 'سنة التأسيس', statStages: 'مراحل التنقية', statGpd: 'قدرة الممبرين (GPD)', statCats: 'أقسام رئيسية',
+        featuredLabel: 'الموديل الأكثر طلباً', featuredSub: 'نظام تناضح عكسي 7 مراحل مع معادن', viewDetails: 'التفاصيل',
+        catBadge: 'كتالوج المنتجات', catTitle: 'استكشف أقسام AQUASHIELD RO',
+        catDesc: 'اختر أحد الأقسام الستة الرئيسية لعرض جميع الموديلات، والمواصفات التفصيلية، ومعرض الصور الخاص بكل منتج.',
+        selectedCategoryLabel: 'القسم المختار', backToCats: 'العودة إلى الأقسام',
+        cmpBadge: 'مقارنة سريعة', cmpTitle: 'مقارنة بين أهم أجهزة AQUASHIELD RO',
+        cmpDesc: 'قارن بسهولة بين الأنظمة الأكثر طلباً من حيث المراحل، الإنتاجية اليومية، المعادن، والخزانات المتوافقة لاختيار الأنسب لك.',
+        cmpColFeature: 'المعيار / الميزة', mostPopular: 'الأكثر طلباً',
+        aboutBadge: 'من نحن', aboutTitle: 'AQUASHIELD RO — ريادة وخبرة في تنقية المياه منذ عام 2003',
+        aboutP1: 'منذ تأسيسنا عام 2003، كرسنا خبرتنا في AQUASHIELD RO لتطوير وتوفير أنظمة تنقية المياه بتقنية التناضح العكسي (RO) وملحقاتها الأصلية للمنازل والشركات والمشاريع المختلفة.',
+        aboutP2: 'نركز على اختيار خامات غذائية آمنة، وأغشية ممبرين عالية الكفاءة، وتصاميم سهلة الاستخدام تضمن لك مياهاً نقية بطعم متوازن وثقة تدوم لسنوات طويلة.',
+        aboutStat1: 'عاماً من الخبرة', aboutStat2: 'معايير جودة عالمية', aboutStat3: 'قطع ومواد غذائية آمنة',
+        whyTitle: 'لماذا يختارنا العملاء؟',
+        why1: 'تشكيلة متكاملة تغطي الأنظمة المنزلية والتجارية من مرحلتين حتى 10 مراحل.',
+        why2: 'توفر دائم لجميع الملحقات: الأغشية، الفلاتر، المحابس، الخزانات، والحنفيات.',
+        why3: 'كفاءة عالية في إزالة الأملاح والشوائب مع خيارات إضافة المعادن والقلوية وUV.',
+        why4: 'تصاميم عملية متينة ومضادة للتسريب تناسب مختلف المساحات والضغوط.',
+        calcBadge: 'حاسبة التوفير (USD)', calcTitle: 'كم توفر سنوياً بالدولار؟',
+        calcDesc: 'احسب الفرق بين تكلفة شراء عبوات المياه الجاهزة واستخدام نظام AQUASHIELD RO في منزلك أو مكتبك.',
+        calcBottles: 'عدد عبوات المياه أسبوعياً', calcPrice: 'سعر العبوة الواحدة ($)', calcSystem: 'متوسط تكلفة تشغيل النظام شهرياً ($)',
+        calcMonthlyBottled: 'تكلفة المياه المعبأة شهرياً', calcMonthlyRo: 'متوسط تكلفة نظام RO شهرياً', calcAnnualSave: 'صافي التوفير السنوي المتوقع',
+        faqBadge: 'الأسئلة الشائعة', faqTitle: 'إجابات سريعة لأكثر الأسئلة تكراراً',
+        contactBadge: 'استفسار سريع', contactTitle: 'تواصل مع فريق AQUASHIELD RO',
+        contactDesc: 'أرسل استفسارك حول الأجهزة أو المواصفات، وهذا النموذج جاهز للربط لاحقاً بخدمة البريد الإلكتروني (Formspree أو Web3Forms).',
+        lblName: 'الاسم الكامل', lblEmail: 'البريد الإلكتروني', lblProduct: 'المنتج أو القسم المطلوب', lblMessage: 'الرسالة', btnSend: 'إرسال الاستفسار',
+        footerTag: 'خبرة في أنظمة تنقية المياه منذ 2003', footerCopy: '© 2026 AQUASHIELD RO. جميع الحقوق محفوظة.',
+        specsHeading: 'المواصفات والمزايا الرئيسية', modalCta: 'اطلب معلومات إضافية',
+        formSentMsg: 'شكراً لك! تم استلام رسالتك تجريبياً (جاهز للربط مع Formspree / Web3Forms).'
+      },
+      en: {
+        brandSub: 'Since 2003 • Water Purification',
+        navHome: 'Home', navCatalog: 'Catalog', navCompare: 'Compare',
+        navAbout: 'About', navCalc: 'Savings Calculator', navFaq: 'FAQ', navContact: 'Contact',
+        heroBadge: 'Trusted Water Purification Expertise Since 2003',
+        heroTitle1: 'Pure, Safe Drinking Water',
+        heroTitle2: 'Engineered by AQUASHIELD RO',
+        heroDesc: 'Complete Reverse Osmosis (RO) solutions for homes and businesses: 2 to 10-stage systems, high-efficiency membranes, cartridges, tanks, and faucets built to global standards.',
+        heroCtaCatalog: 'Explore Full Catalog', heroCtaCompare: 'Compare Systems',
+        statSince: 'Established', statStages: 'Purification Stages', statGpd: 'Membrane Output (GPD)', statCats: 'Main Categories',
+        featuredLabel: 'Best Seller', featuredSub: '7-Stage RO System with Mineralization', viewDetails: 'View Details',
+        catBadge: 'Product Catalog', catTitle: 'Explore AQUASHIELD RO Categories',
+        catDesc: 'Select one of our six main categories to browse all models, full technical specifications, and photo galleries.',
+        selectedCategoryLabel: 'Selected Category', backToCats: 'Back to Categories',
+        cmpBadge: 'Quick Compare', cmpTitle: 'Compare Key AQUASHIELD RO Systems',
+        cmpDesc: 'Easily compare our top-selling systems across stages, daily output, mineralization, and tank compatibility.',
+        cmpColFeature: 'Feature / Spec', mostPopular: 'Most Popular',
+        aboutBadge: 'About Us', aboutTitle: 'AQUASHIELD RO — Excellence in Water Purification Since 2003',
+        aboutP1: 'Since our founding in 2003, AQUASHIELD RO has been dedicated to delivering reliable Reverse Osmosis (RO) water purification systems and genuine components for residential and commercial applications.',
+        aboutP2: 'We prioritize food-grade materials, high-rejection membranes, and user-friendly engineering to guarantee balanced, great-tasting water you can trust every day.',
+        aboutStat1: 'Years of Experience', aboutStat2: 'Global Quality Standards', aboutStat3: 'Food-Grade Components',
+        whyTitle: 'Why Choose AQUASHIELD RO?',
+        why1: 'Complete range covering residential and commercial systems from 2 to 10 stages.',
+        why2: 'Full availability of membranes, filters, valves, storage tanks, and faucets.',
+        why3: 'High impurity removal with optional Mineral, Alkaline, and UV sterilization.',
+        why4: 'Durable, leak-resistant designs engineered for diverse spaces and pressures.',
+        calcBadge: 'Savings Calculator (USD)', calcTitle: 'How Much Can You Save Annually?',
+        calcDesc: 'Compare your ongoing bottled water expenses against the monthly cost of operating an AQUASHIELD RO system.',
+        calcBottles: 'Bottled water packs/jugs per week', calcPrice: 'Price per bottle ($)', calcSystem: 'Avg. monthly RO operating cost ($)',
+        calcMonthlyBottled: 'Monthly bottled water cost', calcMonthlyRo: 'Monthly RO system cost', calcAnnualSave: 'Estimated Annual Savings',
+        faqBadge: 'FAQ', faqTitle: 'Quick Answers to Common Questions',
+        contactBadge: 'Quick Inquiry', contactTitle: 'Contact AQUASHIELD RO',
+        contactDesc: 'Send us your inquiry regarding systems or specs. This form is ready to connect to Formspree or Web3Forms.',
+        lblName: 'Full Name', lblEmail: 'Email Address', lblProduct: 'Product or Category', lblMessage: 'Message', btnSend: 'Send Inquiry',
+        footerTag: 'Water Purification Expertise Since 2003', footerCopy: '© 2026 AQUASHIELD RO. All rights reserved.',
+        specsHeading: 'Key Specifications & Features', modalCta: 'Request More Information',
+        formSentMsg: 'Thank you! Your inquiry was captured in preview mode (ready for Formspree / Web3Forms).'
+      }
+    };
+
+    // ---- 6 Main Categories ----
+    const categories = [
+      { id: 'systems', ar: '1. أجهزة التنقية (2–10 مراحل)', en: '1. Systems (2–10 Stages)', descAr: 'أنظمة فلترة وتناضح عكسي للمنازل والمكاتب.', descEn: 'Residential & commercial filtration and RO systems.', icon: '💧', count: 9 },
+      { id: 'membranes', ar: '2. أغشية الممبرين (50–400 GPD)', en: '2. RO Membranes (50–400 GPD)', descAr: 'أغشية تناضح عكسي عالية الكفاءة والنقاء.', descEn: 'High-rejection Reverse Osmosis membranes.', icon: '🧬', count: 4 },
+      { id: 'filters', ar: '3. الفلاتر والشموع', en: '3. Filters & Cartridges', descAr: 'شموع PP، كربون، أملاح، قلوي، وUV.', descEn: 'PP, GAC, CTO, T33, Mineral, Alkaline, and UV.', icon: '🧪', count: 4 },
+      { id: 'parts', ar: '4. القطع والملحقات', en: '4. Parts & Accessories', descAr: 'مضخات، هوزنجات، وصلات، ومفاتيح فك.', descEn: 'Pumps, housings, fittings, and wrenches.', icon: '⚙️', count: 3 },
+      { id: 'valves', ar: '5. المحابس والتحكم', en: '5. Valves & Controls', descAr: 'صمامات أوتوماتيك، هاي/لو برشر، وتدفق.', descEn: 'Auto shut-off, pressure switches, and flow control.', icon: '🎛️', count: 3 },
+      { id: 'tanks', ar: '6. الخزانات والحنفيات', en: '6. Tanks (3.2G–100G) & Faucets', descAr: 'خزانات ضغط وحنفيات ستانلس فاخرة.', descEn: 'Pressurized tanks and luxury stainless faucets.', icon: '🚰', count: 2 },
+    ];
+
+    // ---- Products Database ----
+    const products = [
+      // Section 1: Systems (s2–s9 arrays matching user counts)
+      { id: 'sys-2', cat: 'systems', model: 'AS-F2', ar: 'نظام فلترة مرحلتين', en: '2-Stage Filtration System',
+        descAr: 'نظام مدمج لإزالة الشوائب والصدأ والكلور والروائح، مثالي للاستخدامات الأساسية والمطابخ الصغيرة.',
+        descEn: 'Compact two-stage unit removing sediment, rust, chlorine, and odors for everyday use.',
+        specsAr: ['مرحلتي فلترة: PP + كربون فعال', 'حجم مدمج سهل التركيب', 'لا يحتاج كهرباء'],
+        specsEn: ['2 Stages: PP Sediment + Activated Carbon', 'Compact, easy-to-install design', 'No electricity required'],
+        images: buildImgArray('s2', 6) },
+      { id: 'sys-3', cat: 'systems', model: 'AS-F3', ar: 'نظام فلترة 3 مراحل', en: '3-Stage Filtration System',
+        descAr: 'حماية ثلاثية عالية الفعالية لإزالة الأتربة والكلور وتحسين الطعم والرائحة.',
+        descEn: 'Triple-stage protection against sediment, chlorine, and unpleasant taste or odor.',
+        specsAr: ['3 مراحل: PP + GAC + CTO', 'هيكل متين مقاوم للضغط', 'مثالي للأماكن ذات الأملاح المنخفضة'],
+        specsEn: ['3 Stages: PP + GAC + CTO', 'Durable pressure-resistant housings', 'Ideal for low-TDS areas'],
+        images: buildImgArray('s3', 4) },
+      { id: 'sys-4', cat: 'systems', model: 'AS-UF4', ar: 'نظام فلترة 4 مراحل', en: '4-Stage Filtration System',
+        descAr: 'فلترة متقدمة تضيف مرحلة تلميع نهائية لتحسين نقاء وطعم مياه الشرب.',
+        descEn: 'Advanced 4-stage filtration with final polishing for crisp drinking water.',
+        specsAr: ['4 مراحل متكاملة', 'تحسين ملحوظ للطعم والصفاء', 'سهل الاستبدال والصيانة'],
+        specsEn: ['4 Integrated filtration stages', 'Enhanced clarity and taste', 'Simple cartridge replacement'],
+        images: buildImgArray('s4', 5) },
+      { id: 'sys-5', cat: 'systems', model: 'AS-RO5-75', ar: 'نظام تناضح عكسي 5 مراحل', en: '5-Stage RO System',
+        descAr: 'نظام RO كلاسيكي يزيل حتى 99% من الأملاح الذائبة والشوائب الثقيلة بكفاءة عالية.',
+        descEn: 'Classic RO system removing up to 99% of dissolved solids and heavy impurities.',
+        specsAr: ['إنتاجية يومية: 75 جالون (GPD)', '5 مراحل تناضح عكسي + بوست كربون', 'متوافق مع خزانات 3.2G'],
+        specsEn: ['Daily Output: 75 GPD', '5 Stages RO + Post Carbon', 'Compatible with 3.2G tanks'],
+        images: buildImgArray('s5', 6) },
+      { id: 'sys-6', cat: 'systems', model: 'AS-RO6-100', ar: 'نظام تناضح عكسي 6 مراحل', en: '6-Stage RO System',
+        descAr: 'يجمع بين التنقية الكاملة وإضافة الأملاح المعدنية المفيدة لتوازن وطعم طبيعي ممتاز.',
+        descEn: 'Combines pure RO filtration with a mineral cartridge for balanced, healthy taste.',
+        specsAr: ['إنتاجية يومية: 100 جالون (GPD)', '6 مراحل شاملة فلتر المعادن', 'مضخة ضغط عالية الجودة'],
+        specsEn: ['Daily Output: 100 GPD', '6 Stages incl. Mineral stage', 'High-quality booster pump'],
+        images: buildImgArray('s6', 7) },
+      { id: 'sys-7', cat: 'systems', model: 'AS-RO7-100', ar: 'نظام تناضح عكسي 7 مراحل', en: '7-Stage RO System (AS-RO7-100)',
+        descAr: 'الموديل الأكثر طلباً من AQUASHIELD RO؛ يجمع بين الممبرين عالي الكفاءة وفلتر المعادن والفلتر القلوي (Alkaline).',
+        descEn: 'AQUASHIELD RO best-seller combining high-efficiency RO membrane with Mineral and Alkaline stages.',
+        specsAr: ['إنتاجية يومية: 100 جالون (GPD)', '7 مراحل: RO + معادن + قلوي', 'هيكل متين وخامات غذائية 100%'],
+        specsEn: ['Daily Output: 100 GPD', '7 Stages: RO + Mineral + Alkaline', '100% food-grade durable build'],
+        images: buildImgArray('s7', 8) },
+      { id: 'sys-8', cat: 'systems', model: 'AS-RO8-100', ar: 'نظام تناضح عكسي 8 مراحل', en: '8-Stage RO System',
+        descAr: 'حماية فائقة تضم مراحل التناضح العكسي والمعادن والقلوية والأشعة فوق البنفسجية (UV).',
+        descEn: 'Ultimate protection adding UV sterilization alongside RO, Mineral, and Alkaline stages.',
+        specsAr: ['إنتاجية يومية: 100 جالون (GPD)', '8 مراحل مع وحدة تعقيم UV', 'مثالي للعائلات الكبيرة والمكاتب'],
+        specsEn: ['Daily Output: 100 GPD', '8 Stages incl. UV Sterilizer', 'Ideal for large families & offices'],
+        images: buildImgArray('s8', 5) },
+      { id: 'sys-9', cat: 'systems', model: 'AS-RO9-100', ar: 'نظام تناضح عكسي 9 مراحل', en: '9-Stage RO System',
+        descAr: 'نظام متقدم يضم تقنيات تحسين بنية المياه وتوازن المعادن ومستوى الحموضة.',
+        descEn: 'Advanced 9-stage system optimizing water structure, mineral balance, and pH level.',
+        specsAr: ['إنتاجية يومية: 100 جالون (GPD)', '9 مراحل متكاملة مع تعقيم', 'أداء ثابت وطويل الأمد'],
+        specsEn: ['Daily Output: 100 GPD', '9 Complete purification stages', 'Consistent long-term output'],
+        images: buildImgArray('s9', 8) },
+      { id: 'sys-10', cat: 'systems', model: 'AS-RO10-100', ar: 'نظام تناضح عكسي 10 مراحل', en: '10-Stage RO System',
+        descAr: 'قمة أنظمة AQUASHIELD RO بأقصى درجات النقاء والتعقيم والمعادن الطبيعية المتوازنة.',
+        descEn: 'Flagship 10-stage AQUASHIELD RO system delivering maximum purity, sterilization, and pH balance.',
+        specsAr: ['إنتاجية يومية: 100+ جالون (GPD)', '10 مراحل: RO + معادن + قلوي + UV', 'مناسب للمنازل والمكاتب المزدحمة'],
+        specsEn: ['Daily Output: 100+ GPD', '10 Stages: RO + Mineral + Alkaline + UV', 'Built for high-demand use'],
+        images: [] },
+
+      // Section 2: Membranes
+      { id: 'mem-50', cat: 'membranes', model: 'AS-M50', ar: 'ممبرين RO قدرة 50 GPD', en: 'RO Membrane 50 GPD', descAr: 'غشاء تناضح عكسي عالي الرفض للأملاح للاستخدامات المنزلية الخفيفة.', descEn: 'High-rejection RO membrane for standard home setups.', specsAr: ['الإنتاجية: 50 جالون/يوم', 'نسبة رفض أملاح عالية'], specsEn: ['Output: 50 GPD', 'High salt rejection'], images: [] },
+      { id: 'mem-75', cat: 'membranes', model: 'AS-M75', ar: 'ممبرين RO قدرة 75 GPD', en: 'RO Membrane 75 GPD', descAr: 'أداء متوازن وسرعة تعبئة ممتازة للأنظمة المنزلية ذات 5 و6 مراحل.', descEn: 'Balanced flow and recovery for 5–6 stage home systems.', specsAr: ['الإنتاجية: 75 جالون/يوم', 'خامات عالية التحمل'], specsEn: ['Output: 75 GPD', 'Long service life'], images: [] },
+      { id: 'mem-100', cat: 'membranes', model: 'AS-M100', ar: 'ممبرين RO قدرة 100 GPD', en: 'RO Membrane 100 GPD', descAr: 'الممبرين المعتمد في جهاز AS-RO7-100 لتوفير تدفق سريع ونقاء فائق.', descEn: 'Standard membrane in AS-RO7-100 for fast recovery and purity.', specsAr: ['الإنتاجية: 100 جالون/يوم', 'كفاءة تنقية حتى 99%'], specsEn: ['Output: 100 GPD', 'Up to 99% rejection'], images: [] },
+      { id: 'mem-400', cat: 'membranes', model: 'AS-M400', ar: 'ممبرين RO قدرة 400 GPD', en: 'RO Membrane 400 GPD', descAr: 'ممبرين تجاري عالي الإنتاجية للمكاتب والمقاهي والمساحات الكبيرة.', descEn: 'Commercial high-output membrane for offices, cafes, and large spaces.', specsAr: ['الإنتاجية: 400 جالون/يوم', 'تصميم للاستخدام المكثف'], specsEn: ['Output: 400 GPD', 'Heavy-duty commercial build'], images: [] },
+
+      // Section 3: Filters
+      { id: 'flt-pp', cat: 'filters', model: 'AS-PP', ar: 'فلتر شوائب PP (5 ميكرون)', en: 'PP Sediment Cartridge', descAr: 'يزيل الرمل والصدأ والشوائب العالقة لحماية باقي المراحل.', descEn: 'Captures sand, rust, and suspended particles.', specsAr: ['مسامية 5 ميكرون', 'بولي بروبيلين نقي 100%'], specsEn: ['5-Micron rating', '100% pure polypropylene'], images: [] },
+      { id: 'flt-gac', cat: 'filters', model: 'AS-GAC/CTO', ar: 'فلاتر كربون GAC و CTO', en: 'GAC & CTO Carbon Filters', descAr: 'تمتص الكلور والغازات والروائح والمواد العضوية بكفاءة.', descEn: 'Removes chlorine, odors, and organic compounds.', specsAr: ['كربون نشط عالي الامتصاص', 'يحسن الطعم والرائحة'], specsEn: ['High-grade activated carbon', 'Improves taste & odor'], images: [] },
+      { id: 'flt-min', cat: 'filters', model: 'AS-MIN/ALK', ar: 'فلتر معادن وفلتر قلوي', en: 'Mineral & Alkaline Cartridges', descAr: 'يعيد الأملاح المفيدة ويرفع قلوية المياه لتوازن صحي.', descEn: 'Restores essential minerals and balances water pH.', specsAr: ['توازن مثالي للأملاح', 'مذاق طبيعي منعش'], specsEn: ['Balanced mineral profile', 'Refreshing natural taste'], images: [] },
+      { id: 'flt-uv', cat: 'filters', model: 'AS-UV', ar: 'وحدة تعقيم بالأشعة فوق البنفسجية UV', en: 'UV Sterilization Unit', descAr: 'تعقيم فيزيائي آمن دون إضافة أي مواد كيميائية.', descEn: 'Chemical-free UV sterilization for added safety.', specsAr: ['قضاء فعّال على البكتيريا', 'هيكل ستانلس ستيل'], specsEn: ['Effective disinfection', 'Stainless steel chamber'], images: [] },
+
+      // Section 4: Parts
+      { id: 'prt-pump', cat: 'parts', model: 'AS-PUMP', ar: 'مضخات ضغط RO', en: 'RO Booster Pumps', descAr: 'مضخات هادئة وعالية الكفاءة لتأمين الضغط المثالي للممبرين.', descEn: 'Quiet, efficient booster pumps for optimal membrane pressure.', specsAr: ['أداء مستقر وهادئ', 'موفر للطاقة'], specsEn: ['Quiet stable operation', 'Energy efficient'], images: [] },
+      { id: 'prt-hsg', cat: 'parts', model: 'AS-HSG', ar: 'هوزنجات فلاتر ومفاتيح فك', en: 'Filter Housings & Wrenches', descAr: 'هوزنجات مقواة مقاومة للضغط مع حلقات مانعة للتسريب.', descEn: 'Reinforced leak-resistant filter housings and wrenches.', specsAr: ['تحمل عالٍ للضغط', 'سهولة التركيب'], specsEn: ['High pressure tolerance', 'Easy maintenance'], images: [] },
+      { id: 'prt-fit', cat: 'parts', model: 'AS-FIT', ar: 'وصلات وأنابيب سريعة', en: 'Quick-Connect Fittings & Tubing', descAr: 'وصلات غذائية آمنة تضمن إحكام التوصيل ومنع التسريب.', descEn: 'Food-grade push-in fittings for leak-free connections.', specsAr: ['تركيب سريع وآمن', 'خامات غذائية معتمدة'], specsEn: ['Fast tool-free install', 'Food-grade materials'], images: [] },
+
+      // Section 5: Valves
+      { id: 'vlv-aso', cat: 'valves', model: 'AS-ASO', ar: 'صمام إغلاق أوتوماتيكي', en: 'Auto Shut-Off Valve', descAr: 'يوقف تدفق المياه تلقائياً عند امتلاء الخزان لتقليل الهدر.', descEn: 'Automatically stops feed water when the tank is full.', specsAr: ['حماية للممبرين والمضخة', 'يوفر استهلاك المياه'], specsEn: ['Protects membrane & pump', 'Reduces water waste'], images: [] },
+      { id: 'vlv-sw', cat: 'valves', model: 'AS-HL', ar: 'حساسات ضغط عالي ومنخفض', en: 'High & Low Pressure Switches', descAr: 'تتحكم في تشغيل وإيقاف المضخة تلقائياً لحماية النظام.', descEn: 'Automatically control pump operation for system safety.', specsAr: ['استجابة سريعة ودقيقة', 'متوافق مع جميع أنظمة RO'], specsEn: ['Fast accurate response', 'Universal RO compatibility'], images: [] },
+      { id: 'vlv-fr', cat: 'valves', model: 'AS-FR', ar: 'منظمات تدفق (Flow Restrictors)', en: 'Flow Restrictors', descAr: 'تضبط نسبة الصرف لتحقيق أفضل كفاءة واسترداد للممبرين.', descEn: 'Regulate drain ratio for optimal membrane recovery.', specsAr: ['مقاسات متعددة حسب GPD', 'تركيب سهل ومباشر'], specsEn: ['Sizes for all GPD ratings', 'Direct inline install'], images: [] },
+
+      // Section 6: Tanks & Faucets (g1–g28.jpeg & f1–f18.jpeg)
+      { id: 'tnk-all', cat: 'tanks', model: 'AS-TANK (3.2G–100G)', ar: 'خزانات ضغط (3.2 إلى 100 جالون)', en: 'Pressurized Tanks (3.2G–100G)', descAr: 'تشكيلة كاملة من خزانات تخزين المياه النقية للمنازل والمشاريع التجارية (صور g1–g28.jpeg).', descEn: 'Full line of residential and commercial pressurized tanks (images g1–g28.jpeg).', specsAr: ['السعات: من 3.2G حتى 100G', 'بطانة داخلية غذائية آمنة', 'صمام هواء متين'], specsEn: ['Capacities: 3.2G to 100G', 'Food-grade inner bladder', 'Durable air valve'], images: buildDirectImgArray('g', 28) },
+      { id: 'fct-all', cat: 'tanks', model: 'AS-FAUCET', ar: 'حنفيات مياه شرب فاخرة', en: 'RO Drinking Water Faucets', descAr: 'حنفيات ستانلس ستيل وكروم مقاومة للصدأ بتصاميم عصرية (صور f1–f18.jpeg).', descEn: 'Rust-resistant stainless and chrome faucets in modern finishes (images f1–f18.jpeg).', specsAr: ['تصاميم متنوعة ومودرن', 'قلب سيراميك مانع للتنقيط', 'سهلة التركيب'], specsEn: ['Modern diverse designs', 'Drip-free ceramic disc', 'Easy installation'], images: buildDirectImgArray('f', 18) },
+    ];
+
+    // ---- Comparison Table Data (5, 6, 7, 8, 9, 10 Stages) ----
+    const comparisonRows = [
+      { labelAr: 'المراحل والتقنية', labelEn: 'Stages & Tech', vals: ['RO + Carbon', 'RO + Mineral', 'RO + Mineral + Alk', 'RO + Min + Alk + UV', '9-Stage + Balance + UV', 'Full 10-Stage + UV'] },
+      { labelAr: 'الإنتاجية اليومية', labelEn: 'Daily Output', vals: ['75 GPD', '100 GPD', '100 GPD', '100 GPD', '100 GPD', '100+ GPD'] },
+      { labelAr: 'المعادن / القلوية / UV', labelEn: 'Mineral / Alk / UV', vals: ['—', 'Mineral', 'Mineral + Alkaline', 'Min + Alk + UV', 'Min + Alk + Bio + UV', 'Full Suite + UV'] },
+      { labelAr: 'الخزان المتوافق', labelEn: 'Tank Compatibility', vals: ['3.2G', '3.2G – 4G', '3.2G – 11G', '3.2G – 20G', '3.2G – 40G', '3.2G – 100G'] },
+      { labelAr: 'الاستخدام الأنسب', labelEn: 'Ideal Use', valsAr: ['شقق ومنازل صغيرة', 'منازل متوسطة', 'المنازل العصرية', 'عائلات كبيرة / مكاتب', 'فلل وشركات', 'منازل ومكاتب مزدحمة'], valsEn: ['Small homes', 'Medium homes', 'Modern homes', 'Large families / Offices', 'Villas & Companies', 'High-demand spaces'] },
+    ];
+
+    // ---- FAQ Data ----
+    const faqs = [
+      { qAr: 'ما الفرق بين نظام 5 مراحل ونظام 7 مراحل AS-RO7-100؟', qEn: 'What is the difference between 5-Stage and 7-Stage AS-RO7-100?', aAr: 'نظام 5 مراحل يوفر تنقية RO أساسية ممتازة، بينما يضيف AS-RO7-100 مرحلتي المعادن والقلوية لتحسين الطعم وتوازن الحموضة.', aEn: 'The 5-stage gives core RO purification, while AS-RO7-100 adds Mineral and Alkaline stages for balanced taste and pH.' },
+      { qAr: 'هل تتوفر قطع الغيار والخزانات والحنفيات لدى AQUASHIELD RO؟', qEn: 'Are spare parts, tanks, and faucets available from AQUASHIELD RO?', aAr: 'نعم، نوفر جميع الممبرينات (50–400 GPD)، الفلاتر، المحابس، الخزانات (3.2–100 جالون)، والحنفيات ضمن الكتالوج.', aEn: 'Yes, we supply all membranes (50–400 GPD), cartridges, valves, tanks (3.2G–100G), and faucets.' },
+      { qAr: 'هل الأنظمة مناسبة للمكاتب والشركات؟', qEn: 'Are the systems suitable for offices and businesses?', aAr: 'نعم، لدينا أنظمة وخزانات وممبرينات بقدرات تصل حتى 400 GPD وخزانات حتى 100 جالون لتلبية الطلب المرتفع.', aEn: 'Yes, with commercial membranes up to 400 GPD and tanks up to 100G, we cover high-demand spaces easily.' },
+      { qAr: 'كيف أختار النظام الأنسب لمنزلي؟', qEn: 'How do I choose the right system for my home?', aAr: 'يمكنك استخدام جدول المقارنة في الصفحة الرئيسية أو استعراض مواصفات كل جهاز داخل الكتالوج ثم إرسال استفسارك لنا.', aEn: 'Use our homepage comparison table or open any product modal in the catalog, then send us your inquiry.' },
+    ];
+
+    let currentLang = 'ar';
+    let currentCategoryId = null;
+    let modalImages = [];
+    let modalImgIndex = 0;
+
+    // ---- Language Toggle ----
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      const html = document.documentElement;
+      html.lang = currentLang;
+      html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langBtnText').textContent = currentLang === 'ar' ? 'EN' : 'عربي';
+
+      // Update static text nodes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+
+      // Update placeholders
+      document.querySelectorAll('[data-placeholder-ar]').forEach(el => {
+        el.placeholder = currentLang === 'ar' ? el.getAttribute('data-placeholder-ar') : el.getAttribute('data-placeholder-en');
+      });
+
+      renderCategories();
+      if (currentCategoryId) renderProducts(currentCategoryId);
+      renderComparison();
+      renderFaq();
+    }
+
+    // ---- Render Level 1 Categories ----
+    function renderCategories() {
+      const grid = document.getElementById('categoriesGrid');
+      grid.innerHTML = categories.map(cat => `
+        <button onclick="selectCategory('${cat.id}')" class="group text-start p-6 rounded-3xl bg-slate-50 hover:bg-navy border border-slate-200 hover:border-aqua shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-white group-hover:bg-aqua/20 flex items-center justify-center text-2xl shadow-sm mb-4 transition">${cat.icon}</div>
+            <h3 class="text-lg font-extrabold text-navy group-hover:text-white mb-1.5 transition">${currentLang === 'ar' ? cat.ar : cat.en}</h3>
+            <p class="text-sm text-slate-600 group-hover:text-slate-300 leading-relaxed transition">${currentLang === 'ar' ? cat.descAr : cat.descEn}</p>
+          </div>
+          <div class="mt-5 flex items-center justify-between text-xs font-bold text-royal group-hover:text-turquoise">
+            <span>${cat.count} ${currentLang === 'ar' ? 'منتجات / مجموعات' : 'items / series'}</span>
+            <span class="text-base">→</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // ---- Select Category (Level 2) ----
+    function selectCategory(catId) {
+      currentCategoryId = catId;
+      const cat = categories.find(c => c.id === catId);
+      document.getElementById('selectedCategoryTitle').textContent = currentLang === 'ar' ? cat.ar : cat.en;
+      document.getElementById('productsPanel').classList.remove('hidden');
+      renderProducts(catId);
+      document.getElementById('productsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function clearSelectedCategory() {
+      currentCategoryId = null;
+      document.getElementById('productsPanel').classList.add('hidden');
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderProducts(catId) {
+      const list = products.filter(p => p.cat === catId);
+      const grid = document.getElementById('productsGrid');
+      grid.innerHTML = list.map(p => {
+        const title = currentLang === 'ar' ? p.ar : p.en;
+        const firstImg = p.images.length ? p.images[0] : getPlaceholder(p.model);
+        return `
+          <div onclick="openProductModal('${p.id}')" class="cursor-pointer group rounded-2xl bg-white border border-slate-200 hover:border-aqua hover:shadow-lg overflow-hidden transition-all flex flex-col">
+            <div class="aspect-square bg-slate-100 overflow-hidden relative flex items-center justify-center">
+              <img src="${firstImg}" data-base="${firstImg.replace(/\.(jpeg|jpg|JPEG|png|PNG)$/, '')}" alt="${title}" onerror="handleProductImgFallback(this, '${p.model}')" class="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-300" />
+              <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-navy/90 text-aqua text-[11px] font-bold">${p.model}</span>
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between">
+              <div>
+                <h4 class="font-extrabold text-navy text-base mb-1">${title}</h4>
+                <p class="text-xs text-slate-600 line-clamp-2">${currentLang === 'ar' ? p.descAr : p.descEn}</p>
+              </div>
+              <span class="mt-4 inline-block text-xs font-bold text-royal group-hover:text-aqua">${currentLang === 'ar' ? 'عرض المواصفات والصور ←' : 'View specs & gallery →'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---- Product Modal + Multi-Image Gallery ----
+    function openProductModal(productId) {
+      const p = products.find(item => item.id === productId);
+      if (!p) return;
+
+      document.getElementById('modalModel').textContent = p.model;
+      document.getElementById('modalTitle').textContent = currentLang === 'ar' ? p.ar : p.en;
+      document.getElementById('modalDesc').textContent = currentLang === 'ar' ? p.descAr : p.descEn;
+
+      const specs = currentLang === 'ar' ? p.specsAr : p.specsEn;
+      document.getElementById('modalSpecs').innerHTML = specs.map(s => `<li class="flex items-start gap-2"><span class="text-turquoise font-bold">✓</span><span>${s}</span></li>`).join('');
+
+      modalImages = p.images.length ? p.images : [getPlaceholder(p.model)];
+      modalImgIndex = 0;
+      renderModalGallery(p.model);
+
+      document.getElementById('productModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderModalGallery(modelLabel) {
+      const mainImg = document.getElementById('modalMainImg');
+      const prevBtn = document.getElementById('prevImgBtn');
+      const nextBtn = document.getElementById('nextImgBtn');
+      const thumbs = document.getElementById('modalThumbs');
+
+      const activeSrc = modalImages[modalImgIndex];
+      mainImg.dataset.try = '0';
+      mainImg.dataset.base = activeSrc.replace(/\.(jpeg|jpg|JPEG|png|PNG)$/, '');
+      mainImg.src = activeSrc;
+      mainImg.onerror = function() {
+        handleProductImgFallback(this, `${modelLabel} #${modalImgIndex + 1}`);
+      };
+
+      const hasMulti = modalImages.length > 1;
+      prevBtn.classList.toggle('hidden', !hasMulti);
+      nextBtn.classList.toggle('hidden', !hasMulti);
+
+      if (hasMulti) {
+        thumbs.innerHTML = modalImages.map((src, idx) => `
+          <button onclick="setModalImage(${idx}, '${modelLabel}')" class="w-12 h-12 rounded-lg overflow-hidden shrink-0 border-2 ${idx === modalImgIndex ? 'border-royal' : 'border-transparent'} bg-white">
+            <img src="${src}" data-base="${src.replace(/\.(jpeg|jpg|JPEG|png|PNG)$/, '')}" onerror="handleProductImgFallback(this, '#${idx + 1}')" class="w-full h-full object-cover" />
+          </button>
+        `).join('');
+      } else {
+        thumbs.innerHTML = '';
+      }
+    }
+
+    function changeModalImage(step) {
+      if (modalImages.length <= 1) return;
+      modalImgIndex = (modalImgIndex + step + modalImages.length) % modalImages.length;
+      renderModalGallery(document.getElementById('modalModel').textContent);
+    }
+
+    function setModalImage(idx, modelLabel) {
+      modalImgIndex = idx;
+      renderModalGallery(modelLabel);
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // ---- Render Comparison Table ----
+    function renderComparison() {
+      const tbody = document.getElementById('comparisonTableBody');
+      const sysIds = ['sys-5', 'sys-6', 'sys-7', 'sys-8', 'sys-9', 'sys-10'];
+      let html = comparisonRows.map(row => {
+        const label = currentLang === 'ar' ? row.labelAr : row.labelEn;
+        const vals = row.vals ? row.vals : (currentLang === 'ar' ? row.valsAr : row.valsEn);
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="p-4 font-bold text-navy">${label}</td>
+            ${vals.map((v, i) => `<td class="p-4 text-center ${i === 2 ? 'bg-royal/5 font-bold text-navy' : 'text-slate-600'}">${v}</td>`).join('')}
+          </tr>
+        `;
+      }).join('');
+
+      // Action row
+      html += `
+        <tr class="bg-slate-50/70">
+          <td class="p-4 font-bold text-navy">${currentLang === 'ar' ? 'استعراض الجهاز' : 'Explore System'}</td>
+          ${sysIds.map((id, i) => `
+            <td class="p-4 text-center ${i === 2 ? 'bg-royal/10' : ''}">
+              <button onclick="openProductModal('${id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold ${i === 2 ? 'bg-royal text-white hover:bg-aqua' : 'bg-white border border-slate-300 text-navy hover:border-aqua'} transition">
+                ${currentLang === 'ar' ? 'التفاصيل' : 'Details'}
+              </button>
+            </td>
+          `).join('')}
+        </tr>
+      `;
+      tbody.innerHTML = html;
+    }
+
+    // ---- USD Savings Calculator ----
+    function calculateSavings() {
+      const bottles = parseFloat(document.getElementById('bottlesRange').value);
+      const price = parseFloat(document.getElementById('priceRange').value);
+      const sysMonthly = parseFloat(document.getElementById('sysRange').value);
+
+      document.getElementById('bottlesVal').textContent = bottles;
+      document.getElementById('priceVal').textContent = `$${price.toFixed(2)}`;
+      document.getElementById('sysVal').textContent = `$${sysMonthly.toFixed(2)}`;
+
+      const monthlyBottled = bottles * price * 4.33;
+      const annualSave = Math.max(0, (monthlyBottled - sysMonthly) * 12);
+
+      document.getElementById('outMonthlyBottled').textContent = `$${monthlyBottled.toFixed(2)}`;
+      document.getElementById('outMonthlyRo').textContent = `$${sysMonthly.toFixed(2)}`;
+      document.getElementById('outAnnualSave').textContent = `$${Math.round(annualSave).toLocaleString()}`;
+    }
+
+    // ---- FAQ Accordion ----
+    function renderFaq() {
+      const list = document.getElementById('faqList');
+      list.innerHTML = faqs.map((item, idx) => `
+        <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <button onclick="this.parentElement.classList.toggle('active')" class="w-full p-5 text-start flex items-center justify-between gap-4 font-bold text-navy hover:text-royal transition">
+            <span>${currentLang === 'ar' ? item.qAr : item.qEn}</span>
+            <span class="faq-icon text-aqua transition-transform duration-300 shrink-0">⌄</span>
+          </button>
+          <div class="faq-content">
+            <p class="px-5 pb-5 text-sm text-slate-600 leading-relaxed">${currentLang === 'ar' ? item.aAr : item.aEn}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---- Mobile Menu & Inquiry Form ----
+    function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+    function closeMobileMenu() { document.getElementById('mobileMenu').classList.add('hidden'); }
+
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const box = document.getElementById('formFeedback');
+      box.textContent = i18n[currentLang].formSentMsg;
+      box.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // ---- Initialize ----
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderComparison();
+      renderFaq();
+      calculateSavings();
+    });
+  </script>
+</body>
+</html>
