@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQUASHIELD RO | أنظمة تنقية المياه منذ 2003</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #072A54;
+      --royal: #0A4D9B;
+      --aqua: #00A8E8;
+      --turquoise: #2DD4BF;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --shadow-sm: 0 2px 8px rgba(10, 77, 155, 0.06);
+      --shadow-md: 0 10px 28px rgba(10, 77, 155, 0.10);
+      --shadow-lg: 0 20px 50px rgba(7, 42, 84, 0.18);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --container: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    img { max-width: 100%; display: block; }
+    button, input, textarea, select { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 1.25rem; }
+    .hidden { display: none !important; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 74px;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+    .logo-box {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      border: 1px solid rgba(0, 168, 232, 0.35);
+      display: flex; align-items: center; justify-content: center;
+      padding: 4px; overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .logo-box svg { width: 26px; height: 26px; color: var(--turquoise); }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name { font-weight: 800; font-size: 1.15rem; color: var(--navy); letter-spacing: 0.02em; }
+    .brand-sub { font-size: 0.74rem; font-weight: 700; color: var(--aqua); }
+    .nav-links { display: flex; align-items: center; gap: 0.3rem; list-style: none; }
+    .nav-links a {
+      padding: 0.45rem 0.75rem; border-radius: 8px;
+      font-size: 0.92rem; font-weight: 600; color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { background: #EFF6FF; color: var(--royal); }
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .lang-btn {
+      padding: 0.48rem 0.95rem; border-radius: 10px;
+      border: 1.5px solid var(--royal); background: #FFFFFF;
+      color: var(--royal); font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .lang-btn:hover { background: var(--royal); color: #FFFFFF; }
+    .menu-toggle {
+      display: none; width: 42px; height: 42px; border-radius: 10px;
+      border: 1px solid var(--border); background: #FFFFFF;
+      color: var(--navy); align-items: center; justify-content: center; cursor: pointer;
+    }
+    .mobile-nav {
+      display: none; border-top: 1px solid var(--border);
+      background: #FFFFFF; padding: 0.75rem 1.25rem 1rem;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a {
+      display: block; padding: 0.65rem 0.75rem; border-radius: 8px;
+      font-weight: 600; color: var(--text);
+    }
+    .mobile-nav a:hover { background: #EFF6FF; color: var(--royal); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.5rem; padding: 0.8rem 1.4rem; border-radius: 12px;
+      font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--royal), var(--aqua));
+      color: #FFFFFF; box-shadow: 0 8px 20px rgba(0, 168, 232, 0.28);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 12px 26px rgba(10, 77, 155, 0.34);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-secondary {
+      background: #EFF6FF; color: var(--royal); border: 1px solid #BFDBFE;
+    }
+    .btn-secondary:hover { background: #DBEAFE; }
+    .btn-sm { padding: 0.48rem 0.9rem; font-size: 0.84rem; border-radius: 9px; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 58%, #0284C7 100%);
+      color: #FFFFFF; padding: 4.5rem 0 4rem; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(45, 212, 191, 0.22), transparent 36%),
+        radial-gradient(circle at 82% 76%, rgba(0, 168, 232, 0.28), transparent 40%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative; display: grid;
+      grid-template-columns: 1.2fr 0.8fr; gap: 2.5rem; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #E0F2FE; padding: 0.35rem 0.9rem;
+      border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800; line-height: 1.2; margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.05rem; color: rgba(241, 245, 249, 0.92);
+      max-width: 580px; margin-bottom: 1.8rem;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px; padding: 1.75rem;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-lg);
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .stat-box {
+      background: rgba(7, 42, 84, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px; padding: 1rem; text-align: center;
+    }
+    .stat-num {
+      font-size: 1.5rem; font-weight: 800;
+      color: var(--turquoise); display: block;
+    }
+    .stat-label { font-size: 0.8rem; color: #E2E8F0; font-weight: 600; }
+
+    /* Sections */
+    section.page-section { padding: 4.5rem 0; }
+    section.alt-bg {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      text-align: center; max-width: 680px; margin: 0 auto 2.5rem;
+    }
+    .section-kicker {
+      display: inline-block; font-size: 0.82rem; font-weight: 800;
+      color: var(--aqua); background: #E0F2FE;
+      padding: 0.28rem 0.85rem; border-radius: 999px;
+      margin-bottom: 0.65rem; letter-spacing: 0.03em;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800; color: var(--navy); margin-bottom: 0.55rem;
+    }
+    .section-head p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Catalog */
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .cat-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem; cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column; gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .cat-card:hover {
+      transform: translateY(-4px); border-color: var(--aqua);
+      box-shadow: var(--shadow-md);
+    }
+    .cat-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, #EFF6FF, #E0F2FE);
+      color: var(--royal); display: flex; align-items: center;
+      justify-content: center; font-size: 1.5rem;
+    }
+    .cat-card h3 { font-size: 1.12rem; font-weight: 800; color: var(--navy); }
+    .cat-card p { font-size: 0.9rem; color: var(--muted); flex: 1; }
+    .cat-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.84rem; font-weight: 700; color: var(--royal);
+      padding-top: 0.5rem; border-top: 1px dashed var(--border);
+    }
+    .catalog-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;
+      padding: 1rem 1.25rem; background: #FFFFFF;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+    }
+    .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .prod-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+    .prod-card:hover {
+      transform: translateY(-4px); border-color: var(--aqua);
+      box-shadow: var(--shadow-md);
+    }
+    .prod-thumb {
+      position: relative; aspect-ratio: 4 / 3;
+      background: #F1F5F9; overflow: hidden;
+    }
+    .prod-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .prod-card:hover .prod-thumb img { transform: scale(1.04); }
+    .prod-badge {
+      position: absolute; top: 0.75rem; inset-inline-start: 0.75rem;
+      background: rgba(7, 42, 84, 0.88); color: #FFFFFF;
+      font-size: 0.75rem; font-weight: 700;
+      padding: 0.25rem 0.65rem; border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .prod-body {
+      padding: 1.15rem; display: flex; flex-direction: column;
+      gap: 0.45rem; flex: 1;
+    }
+    .prod-body h3 { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
+    .prod-body p { font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .prod-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 0.65rem; padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem; font-weight: 700; color: var(--royal);
+    }
+
+    /* Table */
+    .table-wrap {
+      width: 100%; overflow-x: auto; background: #FFFFFF;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    table.compare-table {
+      width: 100%; min-width: 780px;
+      border-collapse: collapse; text-align: start;
+    }
+    .compare-table th, .compare-table td {
+      padding: 0.95rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem; vertical-align: middle;
+    }
+    .compare-table thead th {
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      color: #FFFFFF; font-weight: 700; white-space: nowrap;
+    }
+    .compare-table tbody tr:hover { background: #F0F9FF; }
+    .compare-table tbody tr.featured-row { background: #EFF6FF; }
+    .model-pill {
+      display: inline-block; background: #E0F2FE;
+      color: var(--royal); font-weight: 800;
+      font-size: 0.78rem; padding: 0.18rem 0.55rem;
+      border-radius: 6px; margin-top: 0.2rem;
+    }
+    .check-yes { color: #059669; font-weight: 800; }
+    .check-no { color: #94A3B8; }
+
+    /* Calculator */
+    .calc-card {
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem;
+      box-shadow: var(--shadow-md);
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem; align-items: center;
+    }
+    .calc-group { margin-bottom: 1.35rem; }
+    .calc-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; font-size: 0.94rem;
+      color: var(--navy); margin-bottom: 0.5rem;
+    }
+    .calc-val {
+      background: #EFF6FF; color: var(--royal);
+      padding: 0.2rem 0.65rem; border-radius: 8px;
+      font-weight: 800; font-size: 0.9rem;
+    }
+    input[type="range"] {
+      width: 100%; accent-color: var(--aqua); cursor: pointer;
+    }
+    .calc-results {
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      color: #FFFFFF; border-radius: 16px;
+      padding: 1.75rem; display: grid; gap: 1rem;
+    }
+    .calc-result-item {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px; padding: 1rem; text-align: center;
+    }
+    .calc-result-item span {
+      display: block; font-size: 0.85rem;
+      color: #E0F2FE; margin-bottom: 0.25rem;
+    }
+    .calc-result-item strong {
+      font-size: 1.85rem; font-weight: 800; color: var(--turquoise);
+    }
+    .calc-note {
+      font-size: 0.78rem; color: rgba(226, 232, 240, 0.85);
+      text-align: center;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.25rem; align-items: center;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 0.98rem; }
+    .about-highlights {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+    }
+    .highlight-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.25rem;
+    }
+    .highlight-box h4 {
+      color: var(--royal); font-size: 1rem;
+      font-weight: 800; margin-bottom: 0.3rem;
+    }
+    .highlight-box p { font-size: 0.86rem; color: var(--muted); margin: 0; }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px; margin: 0 auto;
+      display: grid; gap: 0.85rem;
+    }
+    .faq-item {
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .faq-q {
+      width: 100%; background: none; border: none;
+      padding: 1.1rem 1.25rem; display: flex;
+      align-items: center; justify-content: space-between;
+      gap: 1rem; text-align: start; font-size: 0.98rem;
+      font-weight: 700; color: var(--navy); cursor: pointer;
+    }
+    .faq-q:hover { background: #F8FAFC; }
+    .faq-icon {
+      font-size: 1.2rem; color: var(--aqua);
+      font-weight: 800; flex-shrink: 0; transition: transform 0.2s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      display: none; padding: 0 1.25rem 1.15rem;
+      color: var(--muted); font-size: 0.92rem;
+      border-top: 1px solid #F1F5F9; padding-top: 0.85rem;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Contact */
+    .contact-card {
+      max-width: 720px; margin: 0 auto;
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem; box-shadow: var(--shadow-md);
+    }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1rem; margin-bottom: 1rem;
+    }
+    .form-group {
+      display: flex; flex-direction: column;
+      gap: 0.4rem; margin-bottom: 1rem;
+    }
+    .form-group label {
+      font-size: 0.88rem; font-weight: 700; color: var(--navy);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 0.78rem 1rem; border-radius: 10px;
+      border: 1.5px solid var(--border); background: #F8FAFC;
+      color: var(--text); font-size: 0.94rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--aqua); background: #FFFFFF;
+    }
+    .form-feedback {
+      margin-top: 1rem; padding: 0.85rem 1rem;
+      border-radius: 10px; font-size: 0.9rem;
+      font-weight: 600; background: #ECFDF5; color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy); color: #E2E8F0;
+      padding: 2.5rem 0; margin-top: 2rem;
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.25rem;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 0.75rem; }
+    .footer-brand .brand-name { color: #FFFFFF; }
+    .footer-copy { font-size: 0.86rem; color: #94A3B8; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(7, 42, 84, 0.72);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-dialog {
+      background: #FFFFFF; border-radius: 20px;
+      width: 100%; max-width: 960px;
+      max-height: 92vh; overflow-y: auto;
+      box-shadow: var(--shadow-lg); position: relative;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+    }
+    .modal-close {
+      position: absolute; top: 0.85rem; inset-inline-end: 0.85rem;
+      z-index: 10; width: 38px; height: 38px;
+      border-radius: 50%; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--navy); font-size: 1.25rem; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center;
+      justify-content: center; box-shadow: var(--shadow-sm);
+    }
+    .modal-close:hover { background: #FEE2E2; color: #991B1B; }
+    .modal-gallery {
+      background: #F1F5F9; padding: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .gallery-stage {
+      position: relative; aspect-ratio: 4 / 3;
+      background: #FFFFFF; border-radius: 14px;
+      overflow: hidden; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-stage img { width: 100%; height: 100%; object-fit: contain; }
+    .gallery-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 38px; height: 38px; border-radius: 50%;
+      border: none; background: rgba(7, 42, 84, 0.78);
+      color: #FFFFFF; font-size: 1.2rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .gallery-nav:hover { background: var(--royal); }
+    .gallery-prev { inset-inline-start: 0.65rem; }
+    .gallery-next { inset-inline-end: 0.65rem; }
+    .gallery-counter {
+      position: absolute; bottom: 0.65rem;
+      inset-inline-end: 0.65rem;
+      background: rgba(7, 42, 84, 0.82);
+      color: #FFFFFF; font-size: 0.75rem;
+      font-weight: 700; padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .thumb-strip {
+      display: flex; gap: 0.5rem; overflow-x: auto;
+      padding-bottom: 0.35rem;
+    }
+    .thumb-btn {
+      flex: 0 0 62px; height: 50px; border-radius: 8px;
+      border: 2px solid transparent; overflow: hidden;
+      padding: 0; background: #FFFFFF; cursor: pointer;
+      opacity: 0.7; transition: opacity 0.2s, border-color 0.2s;
+    }
+    .thumb-btn.active { opacity: 1; border-color: var(--aqua); }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-info {
+      padding: 1.75rem; display: flex; flex-direction: column;
+      gap: 0.9rem;
+    }
+    .modal-info h3 {
+      font-size: 1.35rem; font-weight: 800;
+      color: var(--navy); padding-inline-end: 2rem;
+    }
+    .modal-desc { font-size: 0.93rem; color: var(--muted); }
+    .specs-list {
+      list-style: none; display: grid;
+      gap: 0.5rem; margin-top: 0.25rem;
+    }
+    .specs-list li {
+      background: #F8FAFC; border: 1px solid var(--border);
+      border-radius: 9px; padding: 0.55rem 0.8rem;
+      font-size: 0.87rem; display: flex; align-items: center;
+      gap: 0.5rem; color: var(--text); font-weight: 600;
+    }
+    .specs-list li::before {
+      content: "✓"; color: var(--aqua); font-weight: 900;
+    }
+
+    @media (max-width: 992px) {
+      .hero-grid, .calc-card, .about-grid, .modal-dialog {
+        grid-template-columns: 1fr;
+      }
+      .cat-grid, .prod-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: flex; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .cat-grid, .prod-grid, .about-highlights { grid-template-columns: 1fr; }
+      .hero { padding: 3rem 0 2.75rem; }
+      section.page-section { padding: 3.25rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand">
+        <div class="logo-box">
+          <img src="./GG11.PNG" alt="AQUASHIELD RO Logo" onerror="handleLogoFallback(this, 'headerLogoSvg')" />
+          <svg id="headerLogoSvg" class="hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0L12 2.69z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">AQUASHIELD RO</span>
+          <span class="brand-sub" data-i18n="brandSub">منذ 2003</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" data-i18n="navHome">الرئيسية</a></li>
+        <li><a href="#catalog" data-i18n="navCatalog">المنتجات</a></li>
+        <li><a href="#compare" data-i18n="navCompare">المقارنة</a></li>
+        <li><a href="#calculator" data-i18n="navCalc">حاسبة التوفير</a></li>
+        <li><a href="#about" data-i18n="navAbout">من نحن</a></li>
+        <li><a href="#faq" data-i18n="navFaq">الأسئلة</a></li>
+        <li><a href="#contact" data-i18n="navContact">تواصل معنا</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <button id="langToggle" class="lang-btn" type="button" onclick="toggleLanguage()">English</button>
+        <button class="menu-toggle" type="button" aria-label="Menu" onclick="toggleMobileMenu()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileNav" class="mobile-nav">
+      <a href="#home" onclick="closeMobileMenu()" data-i18n="navHome">الرئيسية</a>
+      <a href="#catalog" onclick="closeMobileMenu()" data-i18n="navCatalog">المنتجات</a>
+      <a href="#compare" onclick="closeMobileMenu()" data-i18n="navCompare">المقارنة</a>
+      <a href="#calculator" onclick="closeMobileMenu()" data-i18n="navCalc">حاسبة التوفير</a>
+      <a href="#about" onclick="closeMobileMenu()" data-i18n="navAbout">من نحن</a>
+      <a href="#faq" onclick="closeMobileMenu()" data-i18n="navFaq">الأسئلة</a>
+      <a href="#contact" onclick="closeMobileMenu()" data-i18n="navContact">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge" data-i18n="heroBadge">💧 خبرة متخصصة في تنقية المياه منذ 2003</div>
+        <h1 data-i18n="heroTitle">مياه نقية وصحية لمنزلك وعملك مع AQUASHIELD RO</h1>
+        <p data-i18n="heroDesc">نوفّر أنظمة التناضح العكسي (RO) من مرحلتين حتى 10 مراحل، أغشية عالية الكفاءة، فلاتر أصلية، خزانات، وحنفيات بجودة موثوقة وتصميم يدوم طويلاً.</p>
+        <div class="hero-ctas">
+          <a href="#catalog" class="btn btn-primary" data-i18n="heroCtaCatalog">تصفّح الكتالوج</a>
+          <a href="#compare" class="btn btn-outline" data-i18n="heroCtaCompare">مقارنة الأنظمة</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-num">2003</span>
+            <span class="stat-label" data-i18n="statFounded">سنة التأسيس</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">2 – 10</span>
+            <span class="stat-label" data-i18n="statStages">مراحل التنقية</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">6</span>
+            <span class="stat-label" data-i18n="statCats">أقسام رئيسية</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">100G</span>
+            <span class="stat-label" data-i18n="statTanks">سعة الخزانات حتى</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section id="catalog" class="page-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="catalogKicker">الكتالوج التفاعلي</span>
+        <h2 data-i18n="catalogTitle">استكشف منتجات AQUASHIELD RO</h2>
+        <p data-i18n="catalogDesc">اختر القسم الرئيسي لعرض الأجهزة والمنتجات المتوفرة، ثم اضغط على أي منتج لفتح المواصفات الكاملة ومعرض الصور.</p>
+      </div>
+
+      <div id="categoryGrid" class="cat-grid"></div>
+
+      <div id="productsView" class="hidden">
+        <div class="catalog-toolbar">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="backToCategories()" data-i18n="backToCats">← العودة إلى الأقسام</button>
+          <strong id="selectedCatTitle" style="color: var(--navy); font-size: 1.05rem;"></strong>
+        </div>
+        <div id="productsGrid" class="prod-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section id="compare" class="page-section alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="compareKicker">مقارنة سريعة</span>
+        <h2 data-i18n="compareTitle">قارن بين أنظمة التناضح العكسي (RO)</h2>
+        <p data-i18n="compareDesc">مقارنة مباشرة بين أنظمة 5، 6، 7 (AS-RO7-100)، 8، 9 (AS-RO9-100)، و10 مراحل لتختار النظام الأنسب لاحتياجك.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare-table" id="comparisonTable">
+          <thead id="compareHead"></thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section id="calculator" class="page-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="calcKicker">حاسبة التوفير ($)</span>
+        <h2 data-i18n="calcTitle">احسب كم توفّر مع AQUASHIELD RO</h2>
+        <p data-i18n="calcDesc">قارن تكلفة شراء المياه المعبأة مع استخدام نظام RO منزلي بالدولار الأمريكي (USD).</p>
+      </div>
+
+      <div class="calc-card">
+        <div>
+          <div class="calc-group">
+            <div class="calc-label">
+              <span data-i18n="calcBottlesLabel">عدد القوارير / الجالونات شهرياً</span>
+              <span class="calc-val" id="bottlesVal">20</span>
+            </div>
+            <input type="range" id="bottlesRange" min="4" max="80" step="1" value="20" oninput="updateSavings()" />
+          </div>
+
+          <div class="calc-group">
+            <div class="calc-label">
+              <span data-i18n="calcPriceLabel">متوسط سعر القارورة الواحدة ($)</span>
+              <span class="calc-val" id="priceVal">$2.00</span>
+            </div>
+            <input type="range" id="priceRange" min="0.5" max="8" step="0.25" value="2" oninput="updateSavings()" />
+          </div>
+
+          <div class="calc-group" style="margin-bottom:0;">
+            <div class="calc-label">
+              <span data-i18n="calcSystemLabel">تكلفة النظام التقديرية ($)</span>
+              <span class="calc-val" id="systemVal">$260</span>
+            </div>
+            <input type="range" id="systemRange" min="120" max="750" step="10" value="260" oninput="updateSavings()" />
+          </div>
+        </div>
+
+        <div class="calc-results">
+          <div class="calc-result-item">
+            <span data-i18n="calcAnnualLabel">صافي التوفير في السنة الأولى</span>
+            <strong id="annualSavings">$220</strong>
+          </div>
+          <div class="calc-result-item">
+            <span data-i18n="calcThreeYearLabel">التوفير خلال 3 سنوات</span>
+            <strong id="threeYearSavings">$1,180</strong>
+          </div>
+          <p class="calc-note" data-i18n="calcNote">الأرقام تقديرية بناءً على استهلاك المياه المعبأة مقارنةً بتكلفة الجهاز الأولية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="page-section alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="aboutKicker">عن الشركة</span>
+        <h2 data-i18n="aboutTitle">AQUASHIELD RO — خبرة موثوقة منذ عام 2003</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <p data-i18n="aboutP1">تأسست AQUASHIELD RO عام 2003 برؤية واضحة: تقديم حلول تنقية مياه عملية وموثوقة تناسب المنازل والمكاتب والمنشآت التجارية بأعلى معايير الجودة والكفاءة.</p>
+          <p data-i18n="aboutP2">على مدار أكثر من عقدين، طورنا مجموعة متكاملة تشمل أنظمة التناضح العكسي متعددة المراحل (من مرحلتين حتى 10 مراحل)، أغشية RO بقدرات متنوعة، فلاتر وخرطوشات متخصصة، خزانات ضغط من 3.2 إلى 100 جالون، وحنفيات وقطع غيار أصلية.</p>
+          <p data-i18n="aboutP3">نركّز في كل منتج على سهولة التركيب، ثبات الأداء، وطول العمر التشغيلي لتبقى المياه النقية متاحة يومياً بثقة وراحة بال.</p>
+        </div>
+
+        <div class="about-highlights">
+          <div class="highlight-box">
+            <h4 data-i18n="hl1Title">خبرة منذ 2003</h4>
+            <p data-i18n="hl1Desc">أكثر من 20 عاماً في تصميم وتوريد أنظمة تنقية المياه.</p>
+          </div>
+          <div class="highlight-box">
+            <h4 data-i18n="hl2Title">تغطية شاملة</h4>
+            <p data-i18n="hl2Desc">حلول للمنازل، الشقق، المكاتب، والمنشآت التجارية.</p>
+          </div>
+          <div class="highlight-box">
+            <h4 data-i18n="hl3Title">مكونات أصلية</h4>
+            <p data-i18n="hl3Desc">أغشية RO، فلاتر، خزانات وحنفيات مختارة بعناية.</p>
+          </div>
+          <div class="highlight-box">
+            <h4 data-i18n="hl4Title">تنوّع المراحل</h4>
+            <p data-i18n="hl4Desc">خيارات مرنة من 2 إلى 10 مراحل لتناسب كل مصدر مياه.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="page-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="faqKicker">الأسئلة الشائعة</span>
+        <h2 data-i18n="faqTitle">إجابات سريعة حول أنظمة RO</h2>
+      </div>
+      <div id="faqList" class="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="page-section alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="contactKicker">استفسار مباشر</span>
+        <h2 data-i18n="contactTitle">أرسل استفسارك إلى فريق AQUASHIELD RO</h2>
+        <p data-i18n="contactDesc">املأ النموذج أدناه وسيتواصل معك فريقنا عبر البريد الإلكتروني لتقديم المشورة حول النظام الأنسب لك.</p>
+      </div>
+
+      <div class="contact-card">
+        <form id="inquiryForm" onsubmit="handleInquirySubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inqName" data-i18n="formName">الاسم الكامل</label>
+              <input id="inqName" type="text" required placeholder="أحمد محمد" />
+            </div>
+            <div class="form-group">
+              <label for="inqEmail" data-i18n="formEmail">البريد الإلكتروني</label>
+              <input id="inqEmail" type="email" required placeholder="name@example.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="inqMessage" data-i18n="formMessage">الرسالة / الاستفسار</label>
+            <textarea id="inqMessage" rows="4" required placeholder="اكتب اسم الجهاز أو استفسارك هنا..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="formSubmit">إرسال الاستفسار</button>
+          <div id="formFeedback" class="form-feedback hidden"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo-box">
+          <img src="./GG11.PNG" alt="AQUASHIELD RO Logo" onerror="handleLogoFallback(this, 'footerLogoSvg')" />
+          <svg id="footerLogoSvg" class="hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0L12 2.69z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">AQUASHIELD RO</span>
+          <span class="brand-sub" data-i18n="footerTagline">أنظمة تنقية المياه المنزلية والتجارية</span>
+        </div>
+      </div>
+      <div class="footer-copy" data-i18n="footerCopy">© 2003 – 2026 AQUASHIELD RO. جميع الحقوق محفوظة.</div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="productModal" class="modal-overlay hidden" onclick="handleModalOverlayClick(event)">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" aria-label="Close" onclick="closeModal()">×</button>
+
+      <div class="modal-gallery">
+        <div class="gallery-stage">
+          <img id="modalMainImg" src="" alt="" />
+          <button type="button" id="galleryPrevBtn" class="gallery-nav gallery-prev" aria-label="Previous" onclick="stepGallery(-1)">‹</button>
+          <button type="button" id="galleryNextBtn" class="gallery-nav gallery-next" aria-label="Next" onclick="stepGallery(1)">›</button>
+          <span id="galleryCounter" class="gallery-counter">1 / 1</span>
+        </div>
+        <div id="modalThumbStrip" class="thumb-strip"></div>
+      </div>
+
+      <div class="modal-info">
+        <span id="modalBadge" class="section-kicker" style="align-self: flex-start; margin: 0;"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc" class="modal-desc"></p>
+        <ul id="modalSpecs" class="specs-list"></ul>
+        <div style="margin-top: auto; padding-top: 0.75rem;">
+          <a href="#contact" class="btn btn-primary" style="width: 100%;" onclick="closeModal()" data-i18n="modalInquire">استفسر عن هذا المنتج</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============ 1. SVG Placeholder ============ */
+    function getSvgPlaceholder(label) {
+      var safeText = String(label || 'AQUASHIELD RO')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .slice(0, 32);
+      var svg =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="#072A54"/><stop offset="100%" stop-color="#0A4D9B"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="800" height="600" fill="url(#g)"/>' +
+        '<circle cx="400" cy="245" r="76" fill="rgba(45,212,191,0.16)" stroke="#2DD4BF" stroke-width="3"/>' +
+        '<path d="M400 190 C372 232 362 252 362 272 A38 38 0 0 0 438 272 C438 252 428 232 400 190 Z" fill="#00A8E8"/>' +
+        '<text x="400" y="375" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="32" font-weight="bold">AQUASHIELD RO</text>' +
+        '<text x="400" y="420" text-anchor="middle" fill="#BAE6FD" font-family="Arial,sans-serif" font-size="22">' + safeText + '</text>' +
+        '</svg>';
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    /* ============ 2. Case-Insensitive Fallback Helpers ============ */
+    function getExtVariants(ext) {
+      var e = String(ext || 'jpg').replace('.', '').toUpperCase();
+      if (e === 'JPEG' || e === 'JPG') return ['.JPG', '.jpg', '.JPEG', '.jpeg'];
+      if (e === 'PNG') return ['.PNG', '.png'];
+      if (e === 'WEBP') return ['.WEBP', '.webp'];
+      return ['.JPG', '.jpg', '.PNG', '.png'];
+    }
+
+    function getNameVariants(base) {
+      var b = String(base || '');
+      var variants = [b];
+      var upper = b.toUpperCase();
+      var lower = b.toLowerCase();
+      if (variants.indexOf(upper) === -1) variants.push(upper);
+      if (variants.indexOf(lower) === -1) variants.push(lower);
+      return variants;
+    }
+
+    function buildCaseInsensitiveCandidates(fullPath) {
+      try {
+        var current = String(fullPath || '');
+        if (!current || current.indexOf('data:image') === 0) return [];
+        var lastSlash = current.lastIndexOf('/');
+        var dir = lastSlash >= 0 ? current.slice(0, lastSlash + 1) : '';
+        var fileName = lastSlash >= 0 ? current.slice(lastSlash + 1) : current;
+        var lastDot = fileName.lastIndexOf('.');
+        var baseName = lastDot >= 0 ? fileName.slice(0, lastDot) : fileName;
+        var ext = lastDot >= 0 ? fileName.slice(lastDot) : '.JPG';
+        var nameVariants = getNameVariants(baseName);
+        var extVariants = getExtVariants(ext);
+        var candidates = [];
+        for (var i = 0; i < nameVariants.length; i++) {
+          for (var j = 0; j < extVariants.length; j++) {
+            var c = dir + nameVariants[i] + extVariants[j];
+            if (c !== current && candidates.indexOf(c) === -1) candidates.push(c);
+          }
+        }
+        return candidates;
+      } catch (e) { return []; }
+    }
+
+    function handleLogoFallback(img, fallbackSvgId) {
+      try {
+        var current = img.getAttribute('src') || './GG11.PNG';
+        var step = parseInt(img.dataset.logoStep || '0', 10);
+        if (!img.dataset.logoCandidates) {
+          var candidates = buildCaseInsensitiveCandidates(current);
+          var extras = ['./GG11.jpg', './gg11.png', './gg11.jpg', './GG11.webp', './gg11.webp', './GG11.PNG', './gg11.PNG'];
+          for (var k = 0; k < extras.length; k++) {
+            if (candidates.indexOf(extras[k]) === -1 && extras[k] !== current) candidates.push(extras[k]);
+          }
+          img.dataset.logoCandidates = JSON.stringify(candidates);
+        }
+        var allCandidates = JSON.parse(img.dataset.logoCandidates);
+        if (step < allCandidates.length) {
+          img.dataset.logoStep = String(step + 1);
+          img.src = allCandidates[step];
+        } else {
+          img.onerror = null;
+          img.classList.add('hidden');
+          var svg = document.getElementById(fallbackSvgId);
+          if (svg) svg.classList.remove('hidden');
+        }
+      } catch (e) {
+        if (img) img.onerror = null;
+      }
+    }
+
+    function handleProductImgFallback(img, label) {
+      try {
+        var current = img.getAttribute('src') || '';
+        if (!current || current.indexOf('data:image') === 0) {
+          img.onerror = null;
+          return;
+        }
+        if (!img.dataset.imgCandidates) {
+          var candidates = buildCaseInsensitiveCandidates(current);
+          var lastSlash = current.lastIndexOf('/');
+          var fileName = lastSlash >= 0 ? current.slice(lastSlash + 1) : current;
+          var lastDot = fileName.lastIndexOf('.');
+          var baseName = lastDot >= 0 ? fileName.slice(0, lastDot) : fileName;
+          var nameVariants = getNameVariants(baseName);
+          var extVariants = getExtVariants('.JPG');
+          for (var i = 0; i < nameVariants.length; i++) {
+            for (var j = 0; j < extVariants.length; j++) {
+              var p = 'images/' + nameVariants[i] + extVariants[j];
+              if (p !== current && candidates.indexOf(p) === -1) candidates.push(p);
+            }
+          }
+          img.dataset.imgCandidates = JSON.stringify(candidates);
+        }
+        var allCandidates = JSON.parse(img.dataset.imgCandidates);
+        var step = parseInt(img.dataset.try || '0', 10);
+        if (step < allCandidates.length) {
+          img.dataset.try = String(step + 1);
+          img.src = allCandidates[step];
+        } else {
+          img.onerror = null;
+          img.src = getSvgPlaceholder(label);
+        }
+      } catch (e) {
+        if (img) { img.onerror = null; img.src = getSvgPlaceholder(label); }
+      }
+    }
+
+    /* ============ 3. Build Image Arrays ============ */
+    function buildHyphenImgArray(prefix, count) {
+      var list = [];
+      var p = String(prefix).toUpperCase();
+      for (var i = 1; i <= count; i++) list.push('images/' + p + '-' + i + '.JPG');
+      return list;
+    }
+
+    function buildDirectImgArray(prefix, count) {
+      var list = [];
+      var p = String(prefix).toUpperCase();
+      for (var i = 1; i <= count; i++) list.push('images/' + p + i + '.JPG');
+      return list;
+    }
+
+    /* S7 - mixed case (S7-1..4 uppercase, S7-5..8 lowercase .jpg) */
+    var S7_IMAGES = [
+      'images/S7-1.JPG',
+      'images/S7-2.JPG',
+      'images/S7-3.JPG',
+      'images/S7-4.JPG',
+      'images/S7-5.jpg',
+      'images/S7-6.jpg',
+      'images/S7-7.jpg',
+      'images/S7-8.jpg'
+    ];
+
+    /* Tanks G1-G30 mixed case */
+    var TANKS_IMAGES = [
+      'images/G1.JPG', 'images/G2.JPG', 'images/G3.JPG', 'images/G4.JPG', 'images/G5.JPG',
+      'images/G6.JPG', 'images/G7.JPG', 'images/G8.JPG', 'images/G9.JPG', 'images/G10.JPG',
+      'images/G11.JPG', 'images/G12.JPG', 'images/G13.JPG', 'images/G14.JPG', 'images/G15.JPG',
+      'images/G16.JPG', 'images/G17.JPG', 'images/G18.JPG', 'images/G19.JPG',
+      'images/G20.jpg', 'images/G21.jpg', 'images/G22.jpg', 'images/G23.jpg', 'images/G24.jpg',
+      'images/G25.PNG',
+      'images/G26.jpg', 'images/G27.jpg', 'images/G28.jpg', 'images/G29.jpg', 'images/G30.jpg'
+    ];
+
+    /* ============ 4. i18n ============ */
+    var I18N = {
+      ar: {
+        brandSub: 'منذ 2003',
+        navHome: 'الرئيسية', navCatalog: 'المنتجات', navCompare: 'المقارنة',
+        navCalc: 'حاسبة التوفير', navAbout: 'من نحن', navFaq: 'الأسئلة', navContact: 'تواصل معنا',
+        heroBadge: '💧 خبرة متخصصة في تنقية المياه منذ 2003',
+        heroTitle: 'مياه نقية وصحية لمنزلك وعملك مع AQUASHIELD RO',
+        heroDesc: 'نوفّر أنظمة التناضح العكسي (RO) من مرحلتين حتى 10 مراحل، أغشية عالية الكفاءة، فلاتر أصلية، خزانات، وحنفيات بجودة موثوقة وتصميم يدوم طويلاً.',
+        heroCtaCatalog: 'تصفّح الكتالوج', heroCtaCompare: 'مقارنة الأنظمة',
+        statFounded: 'سنة التأسيس', statStages: 'مراحل التنقية',
+        statCats: 'أقسام رئيسية', statTanks: 'سعة الخزانات حتى',
+        catalogKicker: 'الكتالوج التفاعلي',
+        catalogTitle: 'استكشف منتجات AQUASHIELD RO',
+        catalogDesc: 'اختر القسم الرئيسي لعرض الأجهزة والمنتجات المتوفرة، ثم اضغط على أي منتج لفتح المواصفات الكاملة ومعرض الصور.',
+        backToCats: '← العودة إلى الأقسام',
+        viewProducts: 'عرض المنتجات', viewDetails: 'التفاصيل والصور', imagesLabel: 'صورة',
+        compareKicker: 'مقارنة سريعة',
+        compareTitle: 'قارن بين أنظمة التناضح العكسي (RO)',
+        compareDesc: 'مقارنة مباشرة بين أنظمة 5، 6، 7 (AS-RO7-100)، 8، 9 (AS-RO9-100)، و10 مراحل لتختار النظام الأنسب لاحتياجك.',
+        calcKicker: 'حاسبة التوفير ($)',
+        calcTitle: 'احسب كم توفّر مع AQUASHIELD RO',
+        calcDesc: 'قارن تكلفة شراء المياه المعبأة مع استخدام نظام RO منزلي بالدولار الأمريكي (USD).',
+        calcBottlesLabel: 'عدد القوارير / الجالونات شهرياً',
+        calcPriceLabel: 'متوسط سعر القارورة الواحدة ($)',
+        calcSystemLabel: 'تكلفة النظام التقديرية ($)',
+        calcAnnualLabel: 'صافي التوفير في السنة الأولى',
+        calcThreeYearLabel: 'التوفير خلال 3 سنوات',
+        calcNote: 'الأرقام تقديرية بناءً على استهلاك المياه المعبأة مقارنةً بتكلفة الجهاز الأولية.',
+        aboutKicker: 'عن الشركة',
+        aboutTitle: 'AQUASHIELD RO — خبرة موثوقة منذ عام 2003',
+        aboutP1: 'تأسست AQUASHIELD RO عام 2003 برؤية واضحة: تقديم حلول تنقية مياه عملية وموثوقة تناسب المنازل والمكاتب والمنشآت التجارية بأعلى معايير الجودة والكفاءة.',
+        aboutP2: 'على مدار أكثر من عقدين، طورنا مجموعة متكاملة تشمل أنظمة التناضح العكسي متعددة المراحل (من مرحلتين حتى 10 مراحل)، أغشية RO بقدرات متنوعة، فلاتر وخرطوشات متخصصة، خزانات ضغط من 3.2 إلى 100 جالون، وحنفيات وقطع غيار أصلية.',
+        aboutP3: 'نركّز في كل منتج على سهولة التركيب، ثبات الأداء، وطول العمر التشغيلي لتبقى المياه النقية متاحة يومياً بثقة وراحة بال.',
+        hl1Title: 'خبرة منذ 2003', hl1Desc: 'أكثر من 20 عاماً في تصميم وتوريد أنظمة تنقية المياه.',
+        hl2Title: 'تغطية شاملة', hl2Desc: 'حلول للمنازل، الشقق، المكاتب، والمنشآت التجارية.',
+        hl3Title: 'مكونات أصلية', hl3Desc: 'أغشية RO، فلاتر، خزانات وحنفيات مختارة بعناية.',
+        hl4Title: 'تنوّع المراحل', hl4Desc: 'خيارات مرنة من 2 إلى 10 مراحل لتناسب كل مصدر مياه.',
+        faqKicker: 'الأسئلة الشائعة', faqTitle: 'إجابات سريعة حول أنظمة RO',
+        contactKicker: 'استفسار مباشر',
+        contactTitle: 'أرسل استفسارك إلى فريق AQUASHIELD RO',
+        contactDesc: 'املأ النموذج أدناه وسيتواصل معك فريقنا عبر البريد الإلكتروني لتقديم المشورة حول النظام الأنسب لك.',
+        formName: 'الاسم الكامل', formEmail: 'البريد الإلكتروني',
+        formMessage: 'الرسالة / الاستفسار', formSubmit: 'إرسال الاستفسار',
+        formSuccess: 'تم استلام استفسارك بنجاح. شكراً لتواصلك مع AQUASHIELD RO!',
+        modalInquire: 'استفسر عن هذا المنتج',
+        footerTagline: 'أنظمة تنقية المياه المنزلية والتجارية',
+        footerCopy: '© 2003 – 2026 AQUASHIELD RO. جميع الحقوق محفوظة.',
+        toggleText: 'English',
+        compareHeaders: ['النظام / الموديل', 'المراحل', 'الإنتاجية', 'الأملاح المعدنية', 'القلوية (Alkaline)', 'أشعة UV', 'توافق الخزان', 'الاستخدام الأنسب', 'إجراء']
+      },
+      en: {
+        brandSub: 'Since 2003',
+        navHome: 'Home', navCatalog: 'Catalog', navCompare: 'Compare',
+        navCalc: 'Savings', navAbout: 'About Us', navFaq: 'FAQ', navContact: 'Contact',
+        heroBadge: '💧 Water Purification Expertise Since 2003',
+        heroTitle: 'Pure, Healthy Water for Home & Business with AQUASHIELD RO',
+        heroDesc: 'We provide Reverse Osmosis (RO) systems from 2 to 10 stages, high-efficiency membranes, original filters, tanks, and faucets engineered for lasting performance.',
+        heroCtaCatalog: 'Explore Catalog', heroCtaCompare: 'Compare Systems',
+        statFounded: 'Established', statStages: 'Purification Stages',
+        statCats: 'Main Categories', statTanks: 'Tank Capacity Up To',
+        catalogKicker: 'Interactive Catalog',
+        catalogTitle: 'Explore AQUASHIELD RO Products',
+        catalogDesc: 'Select a main category to browse available systems and components, then click any item for full specifications and photo gallery.',
+        backToCats: '← Back to Categories',
+        viewProducts: 'View Products', viewDetails: 'Details & Gallery', imagesLabel: 'photos',
+        compareKicker: 'Quick Comparison',
+        compareTitle: 'Compare Reverse Osmosis (RO) Systems',
+        compareDesc: 'Compare our 5, 6, 7 (AS-RO7-100), 8, 9 (AS-RO9-100), and 10-stage systems side by side to choose the best fit.',
+        calcKicker: 'Savings Calculator ($)',
+        calcTitle: 'Estimate Your Savings with AQUASHIELD RO',
+        calcDesc: 'Compare bottled water expenses against an AQUASHIELD RO system in US Dollars (USD).',
+        calcBottlesLabel: 'Bottles / Gallons per Month',
+        calcPriceLabel: 'Average Price per Bottle ($)',
+        calcSystemLabel: 'Estimated System Cost ($)',
+        calcAnnualLabel: 'Net Savings in Year 1',
+        calcThreeYearLabel: '3-Year Estimated Savings',
+        calcNote: 'Estimates compare recurring bottled water costs against the initial system purchase price.',
+        aboutKicker: 'About Us',
+        aboutTitle: 'AQUASHIELD RO — Trusted Experience Since 2003',
+        aboutP1: 'Founded in 2003, AQUASHIELD RO is committed to delivering practical, reliable water purification solutions for homes, offices, and commercial facilities.',
+        aboutP2: 'For over two decades, we have expanded a complete lineup including 2 to 10 stage RO systems, high-rejection membranes, specialty cartridges, 3.2 to 100 gallon storage tanks, faucets, and original replacement parts.',
+        aboutP3: 'Every product is engineered for easy installation, consistent output, and long service life so clean water is always within reach.',
+        hl1Title: 'Since 2003', hl1Desc: 'Over 20 years supplying water purification systems.',
+        hl2Title: 'Complete Coverage', hl2Desc: 'Solutions for homes, apartments, offices, and businesses.',
+        hl3Title: 'Quality Components', hl3Desc: 'Carefully selected RO membranes, filters, tanks, and faucets.',
+        hl4Title: 'Flexible Stages', hl4Desc: 'Configurations from 2 to 10 stages for every water source.',
+        faqKicker: 'FAQ', faqTitle: 'Quick Answers About RO Systems',
+        contactKicker: 'Direct Inquiry',
+        contactTitle: 'Send Your Inquiry to AQUASHIELD RO',
+        contactDesc: 'Fill out the form below and our team will respond by email to help you choose the ideal system.',
+        formName: 'Full Name', formEmail: 'Email Address',
+        formMessage: 'Message / Inquiry', formSubmit: 'Send Inquiry',
+        formSuccess: 'Your inquiry has been received. Thank you for contacting AQUASHIELD RO!',
+        modalInquire: 'Inquire About This Product',
+        footerTagline: 'Residential & Commercial Water Purification Systems',
+        footerCopy: '© 2003 – 2026 AQUASHIELD RO. All rights reserved.',
+        toggleText: 'العربية',
+        compareHeaders: ['System / Model', 'Stages', 'Daily Output', 'Mineral', 'Alkaline', 'UV', 'Tank Fit', 'Best For', 'Action']
+      }
+    };
+
+    /* ============ 5. Catalog Data ============ */
+    var CATEGORIES = [
+      { id: 'systems', icon: '💧', arTitle: 'أنظمة تنقية المياه (2 إلى 10 مراحل)', enTitle: 'RO Systems (2 to 10 Stages)', arDesc: 'أنظمة التناضح العكسي المنزلية والتجارية بما فيها الموديل المميز AS-RO7-100 و AS-RO9-100.', enDesc: 'Complete filtration and RO systems including AS-RO7-100 and AS-RO9-100.' },
+      { id: 'membranes', icon: '🧬', arTitle: 'أغشية التناضح العكسي (RO Membranes)', enTitle: 'RO Membranes (50GPD – 400GPD)', arDesc: 'أغشية عالية الكفاءة لإزالة الأملاح بقدرات تبدأ من 50GPD حتى 400GPD.', enDesc: 'High-rejection RO membranes ranging from 50GPD up to 400GPD.' },
+      { id: 'filters', icon: '🧪', arTitle: 'الفلاتر والخرطوشات', enTitle: 'Filters & Cartridges', arDesc: 'فلاتر PP، GAC، CTO، T33، إضافة الأملاح Mineral، القلوية Alkaline، وتعقيم UV.', enDesc: 'PP, GAC, CTO, T33, Mineral, Alkaline, and UV purification cartridges.' },
+      { id: 'parts', icon: '⚙️', arTitle: 'القطع والإكسسوارات', enTitle: 'Parts & Accessories', arDesc: 'المضخات، المحولات الكهربائية، الهوزنج، الوصلات السريعة، والملحقات الأساسية.', enDesc: 'Booster pumps, power adapters, filter housings, tubing, and fittings.' },
+      { id: 'valves', icon: '🚰', arTitle: 'المحابس وأنظمة التحكم', enTitle: 'Valves & Controls', arDesc: 'محابس دخول المياه، صمامات الإغلاق التلقائي، منظمات الضغط ومحددات التدفق.', enDesc: 'Feed valves, auto shut-off valves, pressure regulators, and flow controls.' },
+      { id: 'tanks', icon: '🛢️', arTitle: 'الخزانات (3.2–100G) والحنفيات', enTitle: 'Tanks (3.2–100G) & Faucets', arDesc: 'خزانات ضغط من 3.2 إلى 100 جالون وتشكيلة حنفيات أنيقة مقاومة للصدأ.', enDesc: 'Pressurized tanks from 3.2 to 100 Gallon and premium drinking faucets.' }
+    ];
+
+    var PRODUCTS = [
+      /* Systems */
+      { id: 'sys-2', cat: 'systems', badge: '2-Stage',
+        arTitle: 'نظام فلترة مرحلتين', enTitle: '2-Stage Filtration System',
+        arDesc: 'نظام مدمج لإزالة الشوائب والرواسب والكلور وتحسين الطعم والرائحة.',
+        enDesc: 'Compact system designed to reduce sediment, chlorine, taste, and odor.',
+        arSpecs: ['المرحلة 1: فلتر رواسب PP', 'المرحلة 2: كربون نشط GAC / CTO', 'تركيب سهل تحت الحوض', 'مناسب للفلترة الأولية'],
+        enSpecs: ['Stage 1: PP Sediment Filter', 'Stage 2: GAC / CTO Carbon', 'Compact under-sink install', 'Ideal for basic pre-filtration'],
+        images: buildHyphenImgArray('S2', 4) },
+
+      { id: 'sys-3', cat: 'systems', badge: '3-Stage',
+        arTitle: 'نظام فلترة 3 مراحل', enTitle: '3-Stage Filtration System',
+        arDesc: 'تنقية ثلاثية فعّالة لإزالة الرواسب الدقيقة والكلور والروائح غير المرغوبة.',
+        enDesc: 'Triple-stage filtration for fine sediment, chlorine, and odor reduction.',
+        arSpecs: ['3 مراحل: PP + GAC + CTO', 'يحافظ على الأملاح الطبيعية', 'لا يحتاج كهرباء أو خزان', 'مناسب للمطابخ والشقق الصغيرة'],
+        enSpecs: ['3 Stages: PP + GAC + CTO', 'Preserves natural minerals', 'No electricity or tank required', 'Great for kitchens & apartments'],
+        images: buildHyphenImgArray('S3', 4) },
+
+      { id: 'sys-4', cat: 'systems', badge: '4-Stage',
+        arTitle: 'نظام تناضح عكسي 4 مراحل', enTitle: '4-Stage RO System',
+        arDesc: 'نظام RO عملي يجمع بين الفلترة المسبقة وغشاء التناضح العكسي الأساسي.',
+        enDesc: 'Practical RO system combining pre-filtration with a core reverse osmosis membrane.',
+        arSpecs: ['4 مراحل تنقية متكاملة', 'غشاء RO لإزالة الأملاح الذائبة', 'حجم مدمج يوفر المساحة', 'إنتاجية مناسبة للعائلات الصغيرة'],
+        enSpecs: ['4 integrated filtration stages', 'RO membrane reduces TDS', 'Space-saving compact footprint', 'Ideal for small households'],
+        images: buildHyphenImgArray('S4', 5) },
+
+      { id: 'sys-5', cat: 'systems', badge: '5-Stage',
+        arTitle: 'نظام تناضح عكسي 5 مراحل', enTitle: '5-Stage RO System',
+        arDesc: 'النظام المنزلي الأكثر اعتماداً لتحلية المياه وتحسين الطعم بمرحلة كربون نهائية.',
+        enDesc: 'Reliable home RO standard delivering crisp drinking water with a final post-carbon polish.',
+        arSpecs: ['5 مراحل: PP + GAC + CTO + RO + T33', 'إنتاجية 75–100 جالون/يوم', 'متوافق مع خزان 3.2 – 11 جالون', 'أداء ثابت ومناسب للمنازل'],
+        enSpecs: ['5 Stages: PP + GAC + CTO + RO + T33', 'Output: 75–100 GPD', 'Tank: 3.2 – 11 Gallon compatible', 'Consistent everyday home performance'],
+        images: buildHyphenImgArray('S5', 6) },
+
+      { id: 'sys-6', cat: 'systems', badge: '6-Stage',
+        arTitle: 'نظام تناضح عكسي 6 مراحل', enTitle: '6-Stage RO System',
+        arDesc: 'نظام RO متكامل مع مرحلة إضافة الأملاح المعدنية لمذاق متوازن وصحي.',
+        enDesc: 'Complete RO purification with an added mineral stage for balanced, refreshing taste.',
+        arSpecs: ['6 مراحل مع فلتر Mineral', 'إنتاجية 75–100 جالون/يوم', 'توازن مثالي للأملاح المفيدة', 'متوافق مع خزان 3.2 – 11 جالون'],
+        enSpecs: ['6 Stages including Mineral filter', 'Output: 75–100 GPD', 'Balanced essential minerals', 'Tank: 3.2 – 11 Gallon compatible'],
+        images: buildHyphenImgArray('S6', 7) },
+
+      { id: 'sys-7', cat: 'systems', badge: 'AS-RO7-100',
+        arTitle: 'نظام 7 مراحل — AS-RO7-100', enTitle: '7-Stage RO System — AS-RO7-100',
+        arDesc: 'الطراز المميز من AQUASHIELD RO يجمع بين التحلية الكاملة والأملاح المعدنية والقلوية المتوازنة.',
+        enDesc: 'AQUASHIELD RO flagship model combining full RO purification, mineral balance, and alkaline enhancement.',
+        arSpecs: ['الموديل: AS-RO7-100', '7 مراحل مع Mineral + Alkaline', 'إنتاجية عالية: 100 جالون/يوم (100GPD)', 'متوافق مع خزان 3.2 – 20 جالون'],
+        enSpecs: ['Model: AS-RO7-100', '7 Stages with Mineral + Alkaline', 'High output: 100 GPD', 'Tank: 3.2 – 20 Gallon compatible'],
+        images: S7_IMAGES },
+
+      { id: 'sys-8', cat: 'systems', badge: '8-Stage',
+        arTitle: 'نظام تناضح عكسي 8 مراحل', enTitle: '8-Stage RO System',
+        arDesc: 'حماية إضافية للعائلات الكبيرة والمكاتب مع موازنة معدنية وقلوية وتعقيم UV.',
+        enDesc: 'Extra protection for larger households and offices with mineral, alkaline, and UV care.',
+        arSpecs: ['8 مراحل مع تعقيم UV', 'إنتاجية: 100 جالون/يوم', 'مناسب للمنازل الكبيرة والمكاتب', 'متوافق مع خزان 3.2 – 20 جالون'],
+        enSpecs: ['8 Stages with UV protection', 'Output: 100 GPD', 'Ideal for large families & offices', 'Tank: 3.2 – 20 Gallon compatible'],
+        images: buildHyphenImgArray('S8', 5) },
+
+      { id: 'sys-9', cat: 'systems', badge: 'AS-RO9-100',
+        arTitle: 'نظام 9 مراحل — AS-RO9-100', enTitle: '9-Stage RO System — AS-RO9-100',
+        arDesc: 'أداء احترافي متعدد المراحل يجمع التحلية الفائقة والمعادن والقلوية وUV مع تدفق مستقر.',
+        enDesc: 'Professional multi-stage RO system offering superior purity, alkaline minerals, and UV security.',
+        arSpecs: ['الموديل: AS-RO9-100', '9 مراحل متطورة متكاملة', 'إنتاجية: 100 جالون/يوم', 'متوافق مع خزانات 4 – 40 جالون'],
+        enSpecs: ['Model: AS-RO9-100', '9 advanced integrated stages', 'Output: 100 GPD', 'Tank: 4 – 40 Gallon compatible'],
+        images: buildHyphenImgArray('S9', 6) },
+
+      { id: 'sys-10', cat: 'systems', badge: '10-Stage',
+        arTitle: 'نظام تناضح عكسي 10 مراحل', enTitle: '10-Stage RO System',
+        arDesc: 'أعلى مستوى تنقية لدى AQUASHIELD RO للمنازل الكبيرة والمكاتب والمنشآت التي تطلب أعلى جودة مياه.',
+        enDesc: 'Maximum multi-stage purification from AQUASHIELD RO for demanding homes and commercial spaces.',
+        arSpecs: ['10 مراحل شاملة: RO + Mineral + Alkaline + UV', 'إنتاجية حتى 100 – 400 جالون/يوم (حسب التجهيز)', 'متوافق مع خزانات حتى 100 جالون', 'تصميم متين للاستخدام الكثيف'],
+        enSpecs: ['10 Full Stages: RO + Mineral + Alkaline + UV', 'Output: 100–400 GPD (configurable)', 'Supports tanks up to 100 Gallon', 'Heavy-duty design for high demand'],
+        images: [] },
+
+      /* Membranes */
+      { id: 'mem-50-100', cat: 'membranes', badge: '50 – 100 GPD',
+        arTitle: 'أغشية RO منزلية (50 / 75 / 100 GPD)', enTitle: 'Residential RO Membranes (50 / 75 / 100 GPD)',
+        arDesc: 'أغشية عالية الكفاءة لإزالة الأملاح الذائبة والشوائب الدقيقة لمختلف الأنظمة المنزلية.',
+        enDesc: 'High-rejection thin-film composite membranes engineered for residential RO systems.',
+        arSpecs: ['القدرات المتوفرة: 50GPD، 75GPD، 100GPD', 'نسبة رفض أملاح مرتفعة', 'تركيب قياسي متوافق مع أغلب الهوزنج'],
+        enSpecs: ['Capacities: 50GPD, 75GPD, 100GPD', 'High salt rejection rate', 'Standard fit for residential housings'],
+        images: [] },
+
+      { id: 'mem-200-400', cat: 'membranes', badge: '200 – 400 GPD',
+        arTitle: 'أغشية RO عالية الإنتاجية (200 / 400 GPD)', enTitle: 'High-Flow RO Membranes (200 / 400 GPD)',
+        arDesc: 'مثالية للمكاتب والمقاهي والمنازل ذات الاستهلاك المرتفع التي تحتاج تدفقاً أسرع.',
+        enDesc: 'Ideal for offices, cafés, and high-consumption homes needing faster water production.',
+        arSpecs: ['القدرات المتوفرة: 200GPD و 400GPD', 'تحمل عالي للاستخدام اليومي المستمر', 'كفاءة ثابتة في إزالة الأملاح'],
+        enSpecs: ['Capacities: 200GPD & 400GPD', 'Built for continuous daily demand', 'Consistent TDS reduction'],
+        images: [] },
+
+      /* Filters */
+      { id: 'flt-pre', cat: 'filters', badge: 'PP / GAC / CTO',
+        arTitle: 'مجموعة الفلاتر الأولية (PP, GAC, CTO)', enTitle: 'Pre-Filter Set (PP, GAC, CTO)',
+        arDesc: 'خرطوشات المرحلة الأولى والثانية والثالثة لحماية غشاء الممبرين وإزالة الرواسب والكلور.',
+        enDesc: 'Essential first three stages to trap sediment, adsorb chlorine, and protect the RO membrane.',
+        arSpecs: ['PP لإزالة الرمال والصدأ والشوائب', 'GAC حبيبات كربون نشط للطعم والرائحة', 'CTO كربون صلب لامتصاص الكلور والمواد العضوية'],
+        enSpecs: ['PP traps sand, rust, and particles', 'GAC granular carbon for taste & odor', 'CTO carbon block for chlorine reduction'],
+        images: [] },
+
+      { id: 'flt-post', cat: 'filters', badge: 'T33 / Mineral / Alkaline / UV',
+        arTitle: 'فلاتر التحسين والتعقيم (T33, Mineral, Alkaline, UV)', enTitle: 'Enhancement & UV Cartridges',
+        arDesc: 'مراحل نهائية لتحسين مذاق المياه وموازنة المعادن والقلوية مع خيار التعقيم بالأشعة فوق البنفسجية.',
+        enDesc: 'Final polishing stages for great taste, mineral balance, alkalinity, and UV protection.',
+        arSpecs: ['T33 كربون نهائي لتحسين الطعم', 'Mineral لإضافة الأملاح المفيدة', 'Alkaline لضبط القلوية المتوازنة', 'UV للتعقيم الفوري بدون كيميائيات'],
+        enSpecs: ['T33 post-carbon polish', 'Mineral enrichment stage', 'Alkaline pH balancing', 'Chemical-free UV sterilization'],
+        images: [] },
+
+      /* Parts */
+      { id: 'parts-main', cat: 'parts', badge: 'Accessories',
+        arTitle: 'المضخات والمحولات وملحقات التركيب', enTitle: 'Pumps, Adapters & Fittings',
+        arDesc: 'مجموعة كاملة من المضخات الداعمة للضغط، المحولات الكهربائية، الهوزنج، والتوصيلات السريعة.',
+        enDesc: 'Complete range of booster pumps, power adapters, filter housings, tubing, and quick fittings.',
+        arSpecs: ['مضخات ضغط هادئة وعالية الكفاءة', 'محولات كهربائية مستقرة وآمنة', 'توصيلات سريعة مانعة للتسرب'],
+        enSpecs: ['Quiet, high-efficiency booster pumps', 'Reliable power adapters', 'Leak-resistant quick-connect fittings'],
+        images: [] },
+
+      /* Valves */
+      { id: 'valves-main', cat: 'valves', badge: 'Controls',
+        arTitle: 'المحابس ومنظمات الضغط والتحكم', enTitle: 'Valves, Regulators & Controls',
+        arDesc: 'محابس دخول مياه، صمامات إغلاق تلقائي، منظمات ضغط ومحددات تدفق لحماية النظام.',
+        enDesc: 'Feed water valves, auto shut-off valves, pressure regulators, and flow restrictors.',
+        arSpecs: ['محابس نحاسية وستانلس عالية المتانة', 'صمامات تحكم تلقائي لتوفير المياه', 'مناسبة للأنظمة المنزلية والتجارية'],
+        enSpecs: ['Durable brass & stainless valves', 'Auto shut-off water-saving controls', 'Compatible with home & commercial units'],
+        images: [] },
+
+      /* Tanks & Faucets */
+      { id: 'tanks-gallery', cat: 'tanks', badge: '3.2 – 100 Gallon',
+        arTitle: 'خزانات ضغط المياه (3.2 إلى 100 جالون)', enTitle: 'RO Storage Tanks (3.2 to 100 Gallon)',
+        arDesc: 'خزانات ضغط عالية الجودة بأحجام متعددة من 3.2 جالون للمنازل حتى 100 جالون للمنشآت التجارية.',
+        enDesc: 'High-quality pressurized storage tanks ranging from 3.2 Gallon residential to 100 Gallon commercial units.',
+        arSpecs: ['السعات: من 3.2G حتى 100G', 'مواد داخلية آمنة لمياه الشرب', 'معرض يضم 30 صورة (G1 إلى G30)'],
+        enSpecs: ['Capacities: 3.2G to 100G', 'Food-grade internal bladder', 'Gallery includes 30 photos (G1 to G30)'],
+        images: TANKS_IMAGES },
+
+      { id: 'faucets-gallery', cat: 'tanks', badge: 'Faucets',
+        arTitle: 'حنفيات مياه الشرب الفاخرة', enTitle: 'Premium Drinking Water Faucets',
+        arDesc: 'تشكيلة واسعة من الحنفيات بتصاميم عصرية وخامات مقاومة للصدأ تناسب جميع المطابخ.',
+        enDesc: 'Wide collection of corrosion-resistant, modern drinking water faucets for every kitchen style.',
+        arSpecs: ['خامات ستانلس ستيل مقاومة للصدأ', 'تشطيبات أنيقة ومتنوعة', 'معرض يضم 18 صورة (F1 إلى F18)'],
+        enSpecs: ['Corrosion-resistant stainless finishes', 'Ergonomic modern designs', 'Gallery includes 18 photos (F1 to F18)'],
+        images: buildDirectImgArray('F', 18) }
+    ];
+
+    var COMPARE_ROWS = [
+      { prodId: 'sys-5', model: 'RO-5', arName: '5 مراحل', enName: '5-Stage', stages: '5', output: '75–100 GPD', mineral: false, alkaline: false, uv: false, tank: '3.2–11 G', arUse: 'المنازل والشقق', enUse: 'Homes & Apartments', featured: false },
+      { prodId: 'sys-6', model: 'RO-6', arName: '6 مراحل', enName: '6-Stage', stages: '6', output: '75–100 GPD', mineral: true, alkaline: false, uv: false, tank: '3.2–11 G', arUse: 'مذاق معدني متوازن', enUse: 'Balanced Mineral Taste', featured: false },
+      { prodId: 'sys-7', model: 'AS-RO7-100', arName: '7 مراحل', enName: '7-Stage', stages: '7', output: '100 GPD', mineral: true, alkaline: true, uv: false, tank: '3.2–20 G', arUse: 'الأكثر طلباً للمنازل', enUse: 'Most Popular Home Choice', featured: true },
+      { prodId: 'sys-8', model: 'RO-8', arName: '8 مراحل', enName: '8-Stage', stages: '8', output: '100 GPD', mineral: true, alkaline: true, uv: true, tank: '3.2–20 G', arUse: 'العائلات الكبيرة والمكاتب', enUse: 'Large Families & Offices', featured: false },
+      { prodId: 'sys-9', model: 'AS-RO9-100', arName: '9 مراحل', enName: '9-Stage', stages: '9', output: '100 GPD', mineral: true, alkaline: true, uv: true, tank: '4–40 G', arUse: 'حماية عالية ومتقدمة', enUse: 'Advanced Multi-Stage Care', featured: true },
+      { prodId: 'sys-10', model: 'RO-10', arName: '10 مراحل', enName: '10-Stage', stages: '10', output: '100–400 GPD', mineral: true, alkaline: true, uv: true, tank: 'Up to 100 G', arUse: 'الاستخدام الكثيف والتجاري', enUse: 'High-Demand & Commercial', featured: false }
+    ];
+
+    var FAQS = [
+      { arQ: 'ما الفرق الأساسي بين أنظمة 5 مراحل و7 مراحل (AS-RO7-100)؟', enQ: 'What is the main difference between 5-Stage and 7-Stage (AS-RO7-100) systems?',
+        arA: 'نظام 5 مراحل يوفّر تحلية كاملة مع فلتر كربون نهائي للطعم. أما نظام 7 مراحل AS-RO7-100 فيضيف مرحلتي الأملاح المعدنية (Mineral) والقلوية (Alkaline) لتقديم مياه متوازنة ومنعشة بإنتاجية 100GPD.',
+        enA: 'The 5-stage system provides full RO purification with a final carbon polish. The 7-stage AS-RO7-100 adds Mineral and Alkaline stages for balanced pH and taste with 100GPD output.' },
+      { arQ: 'ما أحجام الخزانات المتوفرة لدى AQUASHIELD RO؟', enQ: 'What storage tank sizes does AQUASHIELD RO offer?',
+        arA: 'نوفر خزانات ضغط تبدأ من 3.2 جالون للاستخدام المنزلي وتصل حتى 100 جالون للمكاتب والمنشآت التجارية ذات الاستهلاك المرتفع.',
+        enA: 'We offer pressurized storage tanks starting from 3.2 Gallon for residential kitchens up to 100 Gallon for high-demand commercial use.' },
+      { arQ: 'هل يحتاج نظام التناضح العكسي (RO) إلى مساحة كبيرة تحت الحوض؟', enQ: 'Does an RO system require a lot of space under the sink?',
+        arA: 'لا، جميع الأنظمة المنزلية مصممة بحجم مدمج يناسب الخزانة القياسية أسفل حوض المطبخ مع إمكانية اختيار سعة الخزان المناسبة للمساحة.',
+        enA: 'No, all residential RO units are designed to fit neatly inside a standard under-sink cabinet with flexible tank sizing.' },
+      { arQ: 'كيف أختار النظام الأنسب لاحتياجي؟', enQ: 'How do I choose the right system for my needs?',
+        arA: 'يمكنك استخدام جدول المقارنة في الصفحة الرئيسية للاطلاع على عدد المراحل والإنتاجية وسعة الخزان، أو مراسلتنا عبر نموذج الاستفسار لنساعدك في الاختيار.',
+        enA: 'Use the homepage comparison table to compare stages, daily output, and tank compatibility, or send us a message through the inquiry form for guidance.' }
+    ];
+
+    /* ============ 6. State ============ */
+    var currentLang = 'ar';
+    var selectedCatId = null;
+    var activeGalleryImages = [];
+    var activeGalleryIndex = 0;
+    var activeGalleryTitle = '';
+    var activeProductId = null;
+
+    function t(key) {
+      var pack = I18N[currentLang] || I18N.ar;
+      return pack[key] !== undefined ? pack[key] : key;
+    }
+
+    function applyLanguage() {
+      try {
+        var isAr = currentLang === 'ar';
+        document.documentElement.lang = isAr ? 'ar' : 'en';
+        document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+        document.title = isAr
+          ? 'AQUASHIELD RO | أنظمة تنقية المياه منذ 2003'
+          : 'AQUASHIELD RO | Water Purification Systems Since 2003';
+        var toggleBtn = document.getElementById('langToggle');
+        if (toggleBtn) toggleBtn.textContent = t('toggleText');
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute('data-i18n');
+          if (key && I18N[currentLang][key] !== undefined) {
+            nodes[i].textContent = I18N[currentLang][key];
+          }
+        }
+      } catch (e) { console.error('applyLanguage error:', e); }
+
+      try { renderCategories(); } catch (e) { console.error(e); }
+      try { if (selectedCatId) renderProducts(selectedCatId); } catch (e) { console.error(e); }
+      try { renderComparisonTable(); } catch (e) { console.error(e); }
+      try { renderFaq(); } catch (e) { console.error(e); }
+
+      // Refresh modal if open
+      try {
+        var modal = document.getElementById('productModal');
+        if (modal && !modal.classList.contains('hidden') && activeProductId) {
+          openProductModal(activeProductId);
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      try { localStorage.setItem('aquashield_lang', currentLang); } catch (e) {}
+      applyLanguage();
+    }
+
+    function toggleMobileMenu() {
+      var nav = document.getElementById('mobileNav');
+      if (nav) nav.classList.toggle('open');
+    }
+    function closeMobileMenu() {
+      var nav = document.getElementById('mobileNav');
+      if (nav) nav.classList.remove('open');
+    }
+
+    function renderCategories() {
+      var grid = document.getElementById('categoryGrid');
+      if (!grid) return;
+      var isAr = currentLang === 'ar';
+      grid.innerHTML = CATEGORIES.map(function (cat) {
+        var count = PRODUCTS.filter(function (p) { return p.cat === cat.id; }).length;
+        return (
+          '<div class="cat-card" onclick="openCategory(\'' + cat.id + '\')">' +
+            '<div class="cat-icon">' + cat.icon + '</div>' +
+            '<h3>' + (isAr ? cat.arTitle : cat.enTitle) + '</h3>' +
+            '<p>' + (isAr ? cat.arDesc : cat.enDesc) + '</p>' +
+            '<div class="cat-meta">' +
+              '<span>' + count + ' ' + (isAr ? 'عنصر' : 'items') + '</span>' +
+              '<span>' + t('viewProducts') + ' →</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function openCategory(catId) {
+      selectedCatId = catId;
+      var catGrid = document.getElementById('categoryGrid');
+      var prodView = document.getElementById('productsView');
+      if (catGrid) catGrid.classList.add('hidden');
+      if (prodView) prodView.classList.remove('hidden');
+      renderProducts(catId);
+    }
+
+    function backToCategories() {
+      selectedCatId = null;
+      var catGrid = document.getElementById('categoryGrid');
+      var prodView = document.getElementById('productsView');
+      if (prodView) prodView.classList.add('hidden');
+      if (catGrid) catGrid.classList.remove('hidden');
+    }
+
+    function renderProducts(catId) {
+      var grid = document.getElementById('productsGrid');
+      var titleEl = document.getElementById('selectedCatTitle');
+      if (!grid) return;
+      var isAr = currentLang === 'ar';
+      var cat = CATEGORIES.find(function (c) { return c.id === catId; });
+      if (titleEl && cat) titleEl.textContent = isAr ? cat.arTitle : cat.enTitle;
+      var list = PRODUCTS.filter(function (p) { return p.cat === catId; });
+      grid.innerHTML = list.map(function (p) {
+        var title = isAr ? p.arTitle : p.enTitle;
+        var desc = isAr ? p.arDesc : p.enDesc;
+        var imgCount = Array.isArray(p.images) ? p.images.length : 0;
+        var firstImg = imgCount > 0 ? p.images[0] : getSvgPlaceholder(p.badge || title);
+        var safeTitle = title.replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+        return (
+          '<div class="prod-card" onclick="openProductModal(\'' + p.id + '\')">' +
+            '<div class="prod-thumb">' +
+              '<img src="' + firstImg + '" alt="' + safeTitle + '" loading="lazy" onerror="handleProductImgFallback(this, \'' + safeTitle + '\')" />' +
+              '<span class="prod-badge">' + p.badge + '</span>' +
+            '</div>' +
+            '<div class="prod-body">' +
+              '<h3>' + title + '</h3>' +
+              '<p>' + desc + '</p>' +
+              '<div class="prod-footer">' +
+                '<span>' + (imgCount > 0 ? (imgCount + ' ' + t('imagesLabel')) : 'AQUASHIELD RO') + '</span>' +
+                '<span>' + t('viewDetails') + ' →</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function renderComparisonTable() {
+      var head = document.getElementById('compareHead');
+      var body = document.getElementById('compareBody');
+      if (!head || !body) return;
+      var isAr = currentLang === 'ar';
+      head.innerHTML = '<tr>' + t('compareHeaders').map(function (h) {
+        return '<th>' + h + '</th>';
+      }).join('') + '</tr>';
+      body.innerHTML = COMPARE_ROWS.map(function (r) {
+        return (
+          '<tr class="' + (r.featured ? 'featured-row' : '') + '">' +
+            '<td><strong>' + (isAr ? r.arName : r.enName) + '</strong><br><span class="model-pill">' + r.model + '</span></td>' +
+            '<td><strong>' + r.stages + '</strong></td>' +
+            '<td>' + r.output + '</td>' +
+            '<td class="' + (r.mineral ? 'check-yes' : 'check-no') + '">' + (r.mineral ? '✓' : '—') + '</td>' +
+            '<td class="' + (r.alkaline ? 'check-yes' : 'check-no') + '">' + (r.alkaline ? '✓' : '—') + '</td>' +
+            '<td class="' + (r.uv ? 'check-yes' : 'check-no') + '">' + (r.uv ? '✓' : '—') + '</td>' +
+            '<td>' + r.tank + '</td>' +
+            '<td>' + (isAr ? r.arUse : r.enUse) + '</td>' +
+            '<td><button type="button" class="btn btn-secondary btn-sm" onclick="openProductModal(\'' + r.prodId + '\')">' + t('viewDetails') + '</button></td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    function updateSavings() {
+      try {
+        var bottlesEl = document.getElementById('bottlesRange');
+        var priceEl = document.getElementById('priceRange');
+        var sysEl = document.getElementById('systemRange');
+        if (!bottlesEl || !priceEl || !sysEl) return;
+        var bottles = Number(bottlesEl.value) || 20;
+        var price = Number(priceEl.value) || 2;
+        var sysCost = Number(sysEl.value) || 260;
+        document.getElementById('bottlesVal').textContent = String(bottles);
+        document.getElementById('priceVal').textContent = '$' + price.toFixed(2);
+        document.getElementById('systemVal').textContent = '$' + sysCost;
+        var annualBottleCost = bottles * price * 12;
+        var year1Savings = annualBottleCost - sysCost;
+        var threeYearSavings = (annualBottleCost * 3) - sysCost;
+        document.getElementById('annualSavings').textContent = '$' + Math.max(0, Math.round(year1Savings)).toLocaleString('en-US');
+        document.getElementById('threeYearSavings').textContent = '$' + Math.max(0, Math.round(threeYearSavings)).toLocaleString('en-US');
+      } catch (e) { console.error('updateSavings error:', e); }
+    }
+
+    function renderFaq() {
+      var list = document.getElementById('faqList');
+      if (!list) return;
+      var isAr = currentLang === 'ar';
+      list.innerHTML = FAQS.map(function (item, idx) {
+        return (
+          '<div class="faq-item" id="faqItem' + idx + '">' +
+            '<button type="button" class="faq-q" onclick="toggleFaq(' + idx + ')">' +
+              '<span>' + (isAr ? item.arQ : item.enQ) + '</span>' +
+              '<span class="faq-icon">+</span>' +
+            '</button>' +
+            '<div class="faq-a">' + (isAr ? item.arA : item.enA) + '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function toggleFaq(idx) {
+      var el = document.getElementById('faqItem' + idx);
+      if (el) el.classList.toggle('open');
+    }
+
+    function openProductModal(prodId) {
+      try {
+        var p = PRODUCTS.find(function (item) { return item.id === prodId; });
+        if (!p) return;
+        activeProductId = prodId;
+        var isAr = currentLang === 'ar';
+        document.getElementById('modalBadge').textContent = p.badge;
+        document.getElementById('modalTitle').textContent = isAr ? p.arTitle : p.enTitle;
+        document.getElementById('modalDesc').textContent = isAr ? p.arDesc : p.enDesc;
+        var specs = isAr ? p.arSpecs : p.enSpecs;
+        document.getElementById('modalSpecs').innerHTML = specs.map(function (s) {
+          return '<li>' + s + '</li>';
+        }).join('');
+        activeGalleryTitle = isAr ? p.arTitle : p.enTitle;
+        activeGalleryImages = (Array.isArray(p.images) && p.images.length > 0)
+          ? p.images
+          : [getSvgPlaceholder(p.badge || activeGalleryTitle)];
+        activeGalleryIndex = 0;
+        renderGallery();
+        document.getElementById('productModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } catch (e) { console.error('openProductModal error:', e); }
+    }
+
+    function renderGallery() {
+      try {
+        var mainImg = document.getElementById('modalMainImg');
+        var counter = document.getElementById('galleryCounter');
+        var prevBtn = document.getElementById('galleryPrevBtn');
+        var nextBtn = document.getElementById('galleryNextBtn');
+        var strip = document.getElementById('modalThumbStrip');
+        var total = activeGalleryImages.length;
+        var src = activeGalleryImages[activeGalleryIndex];
+        var safeLabel = activeGalleryTitle.replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+        if (mainImg) {
+          mainImg.dataset.try = '0';
+          mainImg.dataset.imgCandidates = '';
+          delete mainImg.dataset.imgCandidates;
+          mainImg.onerror = function () { handleProductImgFallback(this, safeLabel); };
+          mainImg.src = src;
+          mainImg.alt = activeGalleryTitle;
+        }
+        if (counter) counter.textContent = (activeGalleryIndex + 1) + ' / ' + total;
+        if (prevBtn) prevBtn.classList.toggle('hidden', total <= 1);
+        if (nextBtn) nextBtn.classList.toggle('hidden', total <= 1);
+        if (strip) {
+          if (total <= 1) strip.innerHTML = '';
+          else {
+            strip.innerHTML = activeGalleryImages.map(function (imgSrc, i) {
+              return (
+                '<button type="button" class="thumb-btn ' + (i === activeGalleryIndex ? 'active' : '') + '" onclick="selectGalleryIndex(' + i + ')">' +
+                  '<img src="' + imgSrc + '" alt="' + (i + 1) + '" loading="lazy" onerror="handleProductImgFallback(this, \'' + safeLabel + '\')" />' +
+                '</button>'
+              );
+            }).join('');
+          }
+        }
+      } catch (e) { console.error('renderGallery error:', e); }
+    }
+
+    function stepGallery(delta) {
+      if (activeGalleryImages.length <= 1) return;
+      activeGalleryIndex = (activeGalleryIndex + delta + activeGalleryImages.length) % activeGalleryImages.length;
+      renderGallery();
+    }
+    function selectGalleryIndex(i) {
+      activeGalleryIndex = i;
+      renderGallery();
+    }
+    function closeModal() {
+      var modal = document.getElementById('productModal');
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      activeProductId = null;
+    }
+    function handleModalOverlayClick(e) {
+      if (e.target && e.target.id === 'productModal') closeModal();
+    }
+
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      try {
+        var feedback = document.getElementById('formFeedback');
+        if (feedback) {
+          feedback.textContent = t('formSuccess');
+          feedback.classList.remove('hidden');
+        }
+        e.target.reset();
+      } catch (err) { console.error('handleInquirySubmit error:', err); }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      var modal = document.getElementById('productModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowRight') stepGallery(document.documentElement.dir === 'rtl' ? -1 : 1);
+      if (e.key === 'ArrowLeft') stepGallery(document.documentElement.dir === 'rtl' ? 1 : -1);
+    });
+
+    window.addEventListener('DOMContentLoaded', function () {
+      try {
+        var saved = localStorage.getItem('aquashield_lang');
+        if (saved === 'ar' || saved === 'en') currentLang = saved;
+      } catch (e) {}
+      applyLanguage();
+      updateSavings();
+    });
+  </script>
+</body>
+</html>
