@@ -1369,7 +1369,7 @@
       grid.innerHTML = CATEGORIES.map(function (cat) {
         var count = PRODUCTS.filter(function (p) { return p.cat === cat.id; }).length;
         return (
-          '<div class="cat-card" onclick="openCategory(\'' + cat.id + '\')">' +
+          '<div class="cat-card" data-category-id="' + cat.id + '" role="button" tabindex="0" aria-label="' + (isAr ? cat.arTitle : cat.enTitle) + '">' +
             '<div class="cat-icon">' + cat.icon + '</div>' +
             '<h3>' + (isAr ? cat.arTitle : cat.enTitle) + '</h3>' +
             '<p>' + (isAr ? cat.arDesc : cat.enDesc) + '</p>' +
@@ -1589,6 +1589,35 @@
         e.target.reset();
       } catch (err) { console.error('handleInquirySubmit error:', err); }
     }
+
+    // Expose category navigation explicitly for browser interaction.
+    window.openCategory = openCategory;
+    window.backToCategories = backToCategories;
+
+    // Delegated click and keyboard handling keeps category cards functional
+    // even when the cards are rebuilt after changing the site language.
+    (function () {
+      var grid = document.getElementById('categoryGrid');
+      if (!grid) return;
+      function activateCategory(card) {
+        var id = card && card.getAttribute('data-category-id');
+        if (id && CATEGORIES.some(function (cat) { return cat.id === id; })) {
+          openCategory(id);
+        }
+      }
+      grid.addEventListener('click', function (event) {
+        var card = event.target.closest ? event.target.closest('[data-category-id]') : null;
+        if (card && grid.contains(card)) activateCategory(card);
+      });
+      grid.addEventListener('keydown', function (event) {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        var card = event.target.closest ? event.target.closest('[data-category-id]') : null;
+        if (card && grid.contains(card)) {
+          event.preventDefault();
+          activateCategory(card);
+        }
+      });
+    })();
 
     document.addEventListener('keydown', function (e) {
       var modal = document.getElementById('productModal');
